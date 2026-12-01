@@ -8,6 +8,7 @@ public record CreateTariffCommand(UUID tariffId, UUID tenantId, RateBook rateBoo
   public CreateTariffCommand {
     Objects.requireNonNull(tariffId);
     Objects.requireNonNull(tenantId);
+    Objects.requireNonNull(rateBook);
   }
 
   public static CreateTariffCommand of(UUID tariffId, UUID tenantId, RateBook rateBook) {
