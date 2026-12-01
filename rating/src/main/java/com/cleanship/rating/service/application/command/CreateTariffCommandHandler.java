@@ -1,6 +1,9 @@
 package com.cleanship.rating.service.application.command;
 
 import com.cleanship.rating.service.application.service.Clock;
+import com.cleanship.rating.service.domain.model.Tariff;
+import com.cleanship.rating.service.domain.model.TariffId;
+import com.cleanship.rating.service.domain.model.TenantId;
 import com.cleanship.rating.service.domain.repository.TariffRepository;
 
 public final class CreateTariffCommandHandler {
@@ -16,5 +19,16 @@ public final class CreateTariffCommandHandler {
 
   public static CreateTariffCommandHandler of(TariffRepository tariffRepository, Clock clock) {
     return new CreateTariffCommandHandler(tariffRepository, clock);
+  }
+
+  public void handle(CreateTariffCommand command) {
+    Tariff tariff =
+        Tariff.create(
+            TariffId.of(command.tariffId()),
+            TenantId.of(command.tenantId()),
+            command.rateBook(),
+            clock.now());
+
+    tariffRepository.save(tariff);
   }
 }

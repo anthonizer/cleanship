@@ -1,8 +1,26 @@
 package com.cleanship.rating.service.application.command;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import com.cleanship.rating.core.model.location.Country;
+import com.cleanship.rating.core.model.money.Currency;
+import com.cleanship.rating.core.model.money.Money;
+import com.cleanship.rating.core.model.rate.Rate;
+import com.cleanship.rating.core.model.rate.RateBook;
+import com.cleanship.rating.core.model.rate.RateChart;
+import com.cleanship.rating.core.model.shipment.Weight;
+import com.cleanship.rating.core.model.zone.Subdivision;
+import com.cleanship.rating.core.model.zone.SubdivisionName;
+import com.cleanship.rating.core.model.zone.Zone;
+import com.cleanship.rating.core.model.zone.ZoneName;
 import com.cleanship.rating.service.application.service.FakeClock;
+import com.cleanship.rating.service.domain.model.Tariff;
+import com.cleanship.rating.service.domain.model.TariffId;
+import com.cleanship.rating.service.domain.model.TenantId;
 import com.cleanship.rating.service.domain.repository.InMemoryTariffRepository;
 import java.time.Instant;
+import java.util.Set;
+import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
 final class CreateTariffCommandHandlerTest {
@@ -13,5 +31,32 @@ final class CreateTariffCommandHandlerTest {
   @Test
   void should_handle_successfully() {
     CreateTariffCommandHandler handler = CreateTariffCommandHandler.of(TARIFF_REPOSITORY, CLOCK);
+
+    CreateTariffCommand command =
+        CreateTariffCommand.of(
+            UUID.fromString("01a233b1-3838-70ff-9159-5ad44d7a7ed8"),
+            UUID.fromString("01a233b1-746a-70c4-be54-4e5c004cfa65"),
+            RateBook.of(
+                Set.of(
+                    RateChart.of(
+                        Zone.of(
+                            ZoneName.of("France"),
+                            Set.of(Subdivision.of(SubdivisionName.of("France"), Country.of("FR")))),
+                        Set.of(
+                            Rate.flatWeight(
+                                Weight.of(1),
+                                Weight.of(999),
+                                Money.of(6_50, Currency.of("EUR"))))))));
+
+    Tariff expected =
+        Tariff.create(
+            TariffId.of(command.tariffId()),
+            TenantId.of(command.tenantId()),
+            command.rateBook(),
+            CLOCK.now());
+
+    handler.handle(command);
+
+    assertEquals(expected, TARIFF_REPOSITORY.get(expected.id(), expected.tenantId()));
   }
 }
