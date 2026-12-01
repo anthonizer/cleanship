@@ -20,6 +20,10 @@ public final class InMemoryTariffRepository implements TariffRepository {
     }
   }
 
+  public static InMemoryTariffRepository of() {
+    return new InMemoryTariffRepository(Set.of());
+  }
+
   public static InMemoryTariffRepository of(Set<Tariff> tariffs) {
     return new InMemoryTariffRepository(tariffs);
   }
