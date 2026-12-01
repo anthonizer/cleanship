@@ -5,6 +5,7 @@ import com.cleanship.rating.service.domain.model.Tariff;
 import com.cleanship.rating.service.domain.model.TariffId;
 import com.cleanship.rating.service.domain.model.TenantId;
 import com.cleanship.rating.service.domain.repository.TariffRepository;
+import java.util.Objects;
 
 public final class CreateTariffCommandHandler {
   private final TariffRepository tariffRepository;
@@ -12,6 +13,8 @@ public final class CreateTariffCommandHandler {
   private final Clock clock;
 
   private CreateTariffCommandHandler(TariffRepository tariffRepository, Clock clock) {
+    Objects.requireNonNull(tariffRepository);
+
     this.tariffRepository = tariffRepository;
 
     this.clock = clock;

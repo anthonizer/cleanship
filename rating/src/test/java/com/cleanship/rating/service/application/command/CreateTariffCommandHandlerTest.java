@@ -1,6 +1,7 @@
 package com.cleanship.rating.service.application.command;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.cleanship.rating.core.model.location.Country;
 import com.cleanship.rating.core.model.money.Currency;
@@ -27,6 +28,11 @@ final class CreateTariffCommandHandlerTest {
   private final InMemoryTariffRepository TARIFF_REPOSITORY = InMemoryTariffRepository.of();
 
   private static final FakeClock CLOCK = FakeClock.of(Instant.parse("2026-12-01T00:00:00Z"));
+
+  @Test
+  void should_throw_exception_when_tariff_repository_is_null() {
+    assertThrows(NullPointerException.class, () -> CreateTariffCommandHandler.of(null, CLOCK));
+  }
 
   @Test
   void should_handle_successfully() {
