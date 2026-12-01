@@ -75,4 +75,11 @@ final class CreateTariffCommandHandlerTest {
     assertEquals(expected.version(), actual.version());
     assertEquals(expected.uncommittedEvents(), actual.uncommittedEvents());
   }
+
+  @Test
+  void should_throw_exception_when_handle_with_null_command() {
+    CreateTariffCommandHandler handler = CreateTariffCommandHandler.of(TARIFF_REPOSITORY, CLOCK);
+
+    assertThrows(NullPointerException.class, () -> handler.handle(null));
+  }
 }

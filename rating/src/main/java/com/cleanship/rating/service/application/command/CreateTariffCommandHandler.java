@@ -26,6 +26,8 @@ public final class CreateTariffCommandHandler {
   }
 
   public void handle(CreateTariffCommand command) {
+    Objects.requireNonNull(command);
+
     Tariff tariff =
         Tariff.create(
             TariffId.of(command.tariffId()),
