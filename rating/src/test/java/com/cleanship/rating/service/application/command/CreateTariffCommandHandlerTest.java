@@ -25,7 +25,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
 final class CreateTariffCommandHandlerTest {
-  private final InMemoryTariffRepository TARIFF_REPOSITORY = InMemoryTariffRepository.of();
+  private final InMemoryTariffRepository tariffRepository = InMemoryTariffRepository.of();
 
   private static final FakeClock CLOCK = FakeClock.of(Instant.parse("2026-12-01T00:00:00Z"));
 
@@ -37,12 +37,12 @@ final class CreateTariffCommandHandlerTest {
   @Test
   void should_throw_exception_when_clock_is_null() {
     assertThrows(
-        NullPointerException.class, () -> CreateTariffCommandHandler.of(TARIFF_REPOSITORY, null));
+        NullPointerException.class, () -> CreateTariffCommandHandler.of(tariffRepository, null));
   }
 
   @Test
   void should_handle_successfully() {
-    CreateTariffCommandHandler handler = CreateTariffCommandHandler.of(TARIFF_REPOSITORY, CLOCK);
+    CreateTariffCommandHandler handler = CreateTariffCommandHandler.of(tariffRepository, CLOCK);
 
     CreateTariffCommand command =
         CreateTariffCommand.of(
@@ -69,7 +69,7 @@ final class CreateTariffCommandHandlerTest {
 
     handler.handle(command);
 
-    Tariff actual = TARIFF_REPOSITORY.get(expected.id(), expected.tenantId());
+    Tariff actual = tariffRepository.get(expected.id(), expected.tenantId());
 
     assertEquals(expected.rateBook(), actual.rateBook());
     assertEquals(expected.version(), actual.version());
@@ -78,7 +78,7 @@ final class CreateTariffCommandHandlerTest {
 
   @Test
   void should_throw_exception_when_handle_with_null_command() {
-    CreateTariffCommandHandler handler = CreateTariffCommandHandler.of(TARIFF_REPOSITORY, CLOCK);
+    CreateTariffCommandHandler handler = CreateTariffCommandHandler.of(tariffRepository, CLOCK);
 
     assertThrows(NullPointerException.class, () -> handler.handle(null));
   }
