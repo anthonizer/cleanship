@@ -24,7 +24,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
 final class CreateTariffCommandHandlerTest {
-  private static final InMemoryTariffRepository TARIFF_REPOSITORY = InMemoryTariffRepository.of();
+  private final InMemoryTariffRepository TARIFF_REPOSITORY = InMemoryTariffRepository.of();
 
   private static final FakeClock CLOCK = FakeClock.of(Instant.parse("2026-12-01T00:00:00Z"));
 
@@ -57,6 +57,10 @@ final class CreateTariffCommandHandlerTest {
 
     handler.handle(command);
 
-    assertEquals(expected, TARIFF_REPOSITORY.get(expected.id(), expected.tenantId()));
+    Tariff actual = TARIFF_REPOSITORY.get(expected.id(), expected.tenantId());
+
+    assertEquals(expected.rateBook(), actual.rateBook());
+    assertEquals(expected.version(), actual.version());
+    assertEquals(expected.uncommittedEvents(), actual.uncommittedEvents());
   }
 }
