@@ -14,6 +14,7 @@ public final class CreateTariffCommandHandler {
 
   private CreateTariffCommandHandler(TariffRepository tariffRepository, Clock clock) {
     Objects.requireNonNull(tariffRepository);
+    Objects.requireNonNull(clock);
 
     this.tariffRepository = tariffRepository;
 

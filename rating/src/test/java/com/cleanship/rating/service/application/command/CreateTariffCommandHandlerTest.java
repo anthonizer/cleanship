@@ -35,6 +35,12 @@ final class CreateTariffCommandHandlerTest {
   }
 
   @Test
+  void should_throw_exception_when_clock_is_null() {
+    assertThrows(
+        NullPointerException.class, () -> CreateTariffCommandHandler.of(TARIFF_REPOSITORY, null));
+  }
+
+  @Test
   void should_handle_successfully() {
     CreateTariffCommandHandler handler = CreateTariffCommandHandler.of(TARIFF_REPOSITORY, CLOCK);
 
