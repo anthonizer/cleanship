@@ -1,6 +1,7 @@
 package com.cleanship.rating.service.application.command;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.cleanship.rating.core.model.location.Country;
 import com.cleanship.rating.core.model.money.Currency;
@@ -52,5 +53,11 @@ final class CreateTariffCommandTest {
     CreateTariffCommand command = CreateTariffCommand.of(TARIFF_ID, TENANT_ID, RATE_BOOK);
 
     assertEquals(RATE_BOOK, command.rateBook());
+  }
+
+  @Test
+  void should_throw_exception_when_tariff_id_is_null() {
+    assertThrows(
+        NullPointerException.class, () -> CreateTariffCommand.of(null, TENANT_ID, RATE_BOOK));
   }
 }
