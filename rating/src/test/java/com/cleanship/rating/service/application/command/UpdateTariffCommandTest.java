@@ -46,4 +46,11 @@ final class UpdateTariffCommandTest {
 
     assertEquals(TENANT_ID, command.tenantId());
   }
+
+  @Test
+  void should_store_rate_book() {
+    UpdateTariffCommand command = UpdateTariffCommand.of(TARIFF_ID, TENANT_ID, RATE_BOOK);
+
+    assertEquals(RATE_BOOK, command.rateBook());
+  }
 }
