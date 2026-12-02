@@ -8,6 +8,7 @@ public record UpdateTariffCommand(UUID tariffId, UUID tenantId, RateBook rateBoo
   public UpdateTariffCommand {
     Objects.requireNonNull(tariffId);
     Objects.requireNonNull(tenantId);
+    Objects.requireNonNull(rateBook);
   }
 
   public static UpdateTariffCommand of(UUID tariffId, UUID tenantId, RateBook rateBook) {

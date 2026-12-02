@@ -66,4 +66,10 @@ final class UpdateTariffCommandTest {
     assertThrows(
         NullPointerException.class, () -> UpdateTariffCommand.of(TARIFF_ID, null, RATE_BOOK));
   }
+
+  @Test
+  void should_throw_exception_when_rate_book_is_null() {
+    assertThrows(
+        NullPointerException.class, () -> UpdateTariffCommand.of(TARIFF_ID, TENANT_ID, null));
+  }
 }
