@@ -1,6 +1,7 @@
 package com.cleanship.rating.service.application.query;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.cleanship.rating.core.model.location.Country;
 import com.cleanship.rating.core.model.location.Location;
@@ -43,5 +44,11 @@ final class EvaluateTariffQueryTest {
     EvaluateTariffQuery query = EvaluateTariffQuery.of(TARIFF_ID, TENANT_ID, SHIPMENT);
 
     assertEquals(SHIPMENT, query.shipment());
+  }
+
+  @Test
+  void should_throw_exception_when_tariff_id_is_null() {
+    assertThrows(
+        NullPointerException.class, () -> EvaluateTariffQuery.of(null, TENANT_ID, SHIPMENT));
   }
 }
