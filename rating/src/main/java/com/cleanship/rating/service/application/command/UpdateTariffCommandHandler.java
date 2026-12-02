@@ -28,10 +28,14 @@ public final class UpdateTariffCommandHandler {
   public void handle(UpdateTariffCommand command) {
     Objects.requireNonNull(command);
 
-    Tariff tariff = tariffRepository.get(TariffId.of(command.tariffId()), TenantId.of(command.tenantId()));
+    Tariff tariff =
+        tariffRepository.get(TariffId.of(command.tariffId()), TenantId.of(command.tenantId()));
 
     Tariff updatedTariff = tariff.update(command.rateBook(), clock.now());
 
+    if (updatedTariff == tariff) {
+      return;
+    }
     tariffRepository.save(updatedTariff);
   }
 }

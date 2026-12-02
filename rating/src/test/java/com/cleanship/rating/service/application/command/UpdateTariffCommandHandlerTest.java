@@ -2,6 +2,7 @@ package com.cleanship.rating.service.application.command;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.cleanship.rating.core.model.location.Country;
@@ -98,5 +99,41 @@ final class UpdateTariffCommandHandlerTest {
     UpdateTariffCommandHandler handler = UpdateTariffCommandHandler.of(tariffRepository, CLOCK);
 
     assertThrows(NullPointerException.class, () -> handler.handle(null));
+  }
+
+  @Test
+  void should_be_idempotent() {
+    UUID tariffId = UUID.fromString("01a238d1-c1f7-767c-94c9-409659c2ab90");
+
+    UUID tenantId = UUID.fromString("01a238d1-df86-72be-a451-b84396159928");
+
+    Tariff existing =
+        Tariff.reconstitute(
+            TariffId.of(tariffId),
+            TenantId.of(tenantId),
+            RateBook.of(
+                Set.of(
+                    RateChart.of(
+                        Zone.of(
+                            ZoneName.of("France"),
+                            Set.of(Subdivision.of(SubdivisionName.of("France"), Country.of("FR")))),
+                        Set.of(
+                            Rate.flatWeight(
+                                Weight.of(1),
+                                Weight.of(499),
+                                Money.of(7_20, Currency.of("EUR"))))))),
+            Version.initial());
+
+    InMemoryTariffRepository tariffRepository = InMemoryTariffRepository.of(Set.of(existing));
+
+    UpdateTariffCommandHandler handler = UpdateTariffCommandHandler.of(tariffRepository, CLOCK);
+
+    UpdateTariffCommand command = UpdateTariffCommand.of(tariffId, tenantId, existing.rateBook());
+
+    handler.handle(command);
+
+    Tariff updatedTariff = tariffRepository.get(TariffId.of(tariffId), TenantId.of(tenantId));
+
+    assertSame(existing, updatedTariff);
   }
 }
