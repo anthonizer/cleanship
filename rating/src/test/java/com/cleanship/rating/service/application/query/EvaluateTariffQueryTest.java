@@ -57,4 +57,10 @@ final class EvaluateTariffQueryTest {
     assertThrows(
         NullPointerException.class, () -> EvaluateTariffQuery.of(TARIFF_ID, null, SHIPMENT));
   }
+
+  @Test
+  void should_throw_exception_when_shipment_is_null() {
+    assertThrows(
+        NullPointerException.class, () -> EvaluateTariffQuery.of(TARIFF_ID, TENANT_ID, null));
+  }
 }

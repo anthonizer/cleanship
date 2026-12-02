@@ -8,6 +8,7 @@ public record EvaluateTariffQuery(UUID tariffId, UUID tenantId, Shipment shipmen
   public EvaluateTariffQuery {
     Objects.requireNonNull(tariffId);
     Objects.requireNonNull(tenantId);
+    Objects.requireNonNull(shipment);
   }
 
   public static EvaluateTariffQuery of(UUID tariffId, UUID tenantId, Shipment shipment) {
