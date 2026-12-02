@@ -17,6 +17,7 @@ import com.cleanship.rating.core.model.zone.SubdivisionName;
 import com.cleanship.rating.core.model.zone.Zone;
 import com.cleanship.rating.core.model.zone.ZoneName;
 import com.cleanship.rating.service.application.service.FakeClock;
+import com.cleanship.rating.service.domain.exception.TariffNotFoundException;
 import com.cleanship.rating.service.domain.model.Tariff;
 import com.cleanship.rating.service.domain.model.TariffId;
 import com.cleanship.rating.service.domain.model.TenantId;
@@ -31,6 +32,17 @@ final class UpdateTariffCommandHandlerTest {
   private InMemoryTariffRepository tariffRepository = InMemoryTariffRepository.of();
 
   private static final FakeClock CLOCK = FakeClock.of(Instant.parse("2026-12-02T00:00:00Z"));
+
+  private static final RateBook RATE_BOOK =
+      RateBook.of(
+          Set.of(
+              RateChart.of(
+                  Zone.of(
+                      ZoneName.of("France"),
+                      Set.of(Subdivision.of(SubdivisionName.of("France"), Country.of("FR")))),
+                  Set.of(
+                      Rate.flatWeight(
+                          Weight.of(1), Weight.of(499), Money.of(7_20, Currency.of("EUR")))))));
 
   @Test
   void should_throw_exception_when_tariff_repository_is_null() {
@@ -51,20 +63,7 @@ final class UpdateTariffCommandHandlerTest {
 
     Tariff existing =
         Tariff.reconstitute(
-            TariffId.of(tariffId),
-            TenantId.of(tenantId),
-            RateBook.of(
-                Set.of(
-                    RateChart.of(
-                        Zone.of(
-                            ZoneName.of("France"),
-                            Set.of(Subdivision.of(SubdivisionName.of("France"), Country.of("FR")))),
-                        Set.of(
-                            Rate.flatWeight(
-                                Weight.of(1),
-                                Weight.of(499),
-                                Money.of(7_20, Currency.of("EUR"))))))),
-            Version.initial());
+            TariffId.of(tariffId), TenantId.of(tenantId), RATE_BOOK, Version.initial());
 
     InMemoryTariffRepository tariffRepository = InMemoryTariffRepository.of(Set.of(existing));
 
@@ -111,20 +110,7 @@ final class UpdateTariffCommandHandlerTest {
 
     Tariff existing =
         Tariff.reconstitute(
-            TariffId.of(tariffId),
-            TenantId.of(tenantId),
-            RateBook.of(
-                Set.of(
-                    RateChart.of(
-                        Zone.of(
-                            ZoneName.of("France"),
-                            Set.of(Subdivision.of(SubdivisionName.of("France"), Country.of("FR")))),
-                        Set.of(
-                            Rate.flatWeight(
-                                Weight.of(1),
-                                Weight.of(499),
-                                Money.of(7_20, Currency.of("EUR"))))))),
-            Version.initial());
+            TariffId.of(tariffId), TenantId.of(tenantId), RATE_BOOK, Version.initial());
 
     InMemoryTariffRepository tariffRepository = InMemoryTariffRepository.of(Set.of(existing));
 
@@ -137,5 +123,18 @@ final class UpdateTariffCommandHandlerTest {
     Tariff updatedTariff = tariffRepository.get(TariffId.of(tariffId), TenantId.of(tenantId));
 
     assertSame(existing, updatedTariff);
+  }
+
+  @Test
+  void should_throw_exception_when_tariff_not_found() {
+    UUID tariffId = UUID.fromString("01a238d9-2021-76cd-9341-246f5b17f17c");
+
+    UUID tenantId = UUID.fromString("01a238d9-3b57-767a-80bb-334796f3b970");
+
+    UpdateTariffCommandHandler handler = UpdateTariffCommandHandler.of(tariffRepository, CLOCK);
+
+    UpdateTariffCommand command = UpdateTariffCommand.of(tariffId, tenantId, RATE_BOOK);
+
+    assertThrows(TariffNotFoundException.class, () -> handler.handle(command));
   }
 }
