@@ -16,4 +16,10 @@ final class UpdateTariffCommandHandlerTest {
   void should_throw_exception_when_tariff_repository_is_null() {
     assertThrows(NullPointerException.class, () -> UpdateTariffCommandHandler.of(null, CLOCK));
   }
+
+  @Test
+  void should_throw_exception_when_clock_is_null() {
+    assertThrows(
+        NullPointerException.class, () -> UpdateTariffCommandHandler.of(tariffRepository, null));
+  }
 }

@@ -11,6 +11,7 @@ public final class UpdateTariffCommandHandler {
 
   private UpdateTariffCommandHandler(TariffRepository tariffRepository, Clock clock) {
     Objects.requireNonNull(tariffRepository);
+    Objects.requireNonNull(clock);
 
     this.tariffRepository = tariffRepository;
 
