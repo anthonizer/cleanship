@@ -7,6 +7,7 @@ import java.util.UUID;
 public record EvaluateTariffQuery(UUID tariffId, UUID tenantId, Shipment shipment) {
   public EvaluateTariffQuery {
     Objects.requireNonNull(tariffId);
+    Objects.requireNonNull(tenantId);
   }
 
   public static EvaluateTariffQuery of(UUID tariffId, UUID tenantId, Shipment shipment) {
