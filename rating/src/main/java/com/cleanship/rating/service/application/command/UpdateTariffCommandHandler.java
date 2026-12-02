@@ -8,9 +8,9 @@ import com.cleanship.rating.service.domain.repository.TariffRepository;
 import java.util.Objects;
 
 public final class UpdateTariffCommandHandler {
-  private TariffRepository tariffRepository;
+  private final TariffRepository tariffRepository;
 
-  private Clock clock;
+  private final Clock clock;
 
   private UpdateTariffCommandHandler(TariffRepository tariffRepository, Clock clock) {
     Objects.requireNonNull(tariffRepository);
@@ -28,8 +28,7 @@ public final class UpdateTariffCommandHandler {
   public void handle(UpdateTariffCommand command) {
     Objects.requireNonNull(command);
 
-    Tariff tariff =
-        tariffRepository.get(TariffId.of(command.tariffId()), TenantId.of(command.tenantId()));
+    Tariff tariff = tariffRepository.get(TariffId.of(command.tariffId()), TenantId.of(command.tenantId()));
 
     Tariff updatedTariff = tariff.update(command.rateBook(), clock.now());
 
