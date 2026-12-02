@@ -37,4 +37,11 @@ final class EvaluateTariffQueryTest {
 
     assertEquals(TENANT_ID, query.tenantId());
   }
+
+  @Test
+  void should_store_shipment() {
+    EvaluateTariffQuery query = EvaluateTariffQuery.of(TARIFF_ID, TENANT_ID, SHIPMENT);
+
+    assertEquals(SHIPMENT, query.shipment());
+  }
 }
