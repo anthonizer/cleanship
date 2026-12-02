@@ -7,6 +7,7 @@ import java.util.UUID;
 public record UpdateTariffCommand(UUID tariffId, UUID tenantId, RateBook rateBook) {
   public UpdateTariffCommand {
     Objects.requireNonNull(tariffId);
+    Objects.requireNonNull(tenantId);
   }
 
   public static UpdateTariffCommand of(UUID tariffId, UUID tenantId, RateBook rateBook) {
