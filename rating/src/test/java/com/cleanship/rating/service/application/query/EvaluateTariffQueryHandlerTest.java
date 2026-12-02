@@ -29,7 +29,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
 final class EvaluateTariffQueryHandlerTest {
-  private InMemoryTariffRepository tariffRepository;
+  private InMemoryTariffRepository tariffRepository = InMemoryTariffRepository.of();
 
   private static final Shipment SHIPMENT =
       Shipment.of(
@@ -74,5 +74,12 @@ final class EvaluateTariffQueryHandlerTest {
     EvaluateTariffQuery query = EvaluateTariffQuery.of(tariffId, tenantId, SHIPMENT);
 
     assertEquals(expected, handler.handle(query));
+  }
+
+  @Test
+  void should_throw_exception_when_handle_null_query() {
+    EvaluateTariffQueryHandler handler = EvaluateTariffQueryHandler.of(tariffRepository);
+
+    assertThrows(NullPointerException.class, () -> handler.handle(null));
   }
 }

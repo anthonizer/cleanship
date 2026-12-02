@@ -22,6 +22,8 @@ public final class EvaluateTariffQueryHandler {
   }
 
   public Optional<PriceBreakdown> handle(EvaluateTariffQuery query) {
+    Objects.requireNonNull(query);
+
     Tariff tariff =
         tariffRepository.get(TariffId.of(query.tariffId()), TenantId.of(query.tenantId()));
 
