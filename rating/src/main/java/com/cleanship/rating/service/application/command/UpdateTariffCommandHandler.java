@@ -1,6 +1,9 @@
 package com.cleanship.rating.service.application.command;
 
 import com.cleanship.rating.service.application.service.Clock;
+import com.cleanship.rating.service.domain.model.Tariff;
+import com.cleanship.rating.service.domain.model.TariffId;
+import com.cleanship.rating.service.domain.model.TenantId;
 import com.cleanship.rating.service.domain.repository.TariffRepository;
 import java.util.Objects;
 
@@ -20,5 +23,14 @@ public final class UpdateTariffCommandHandler {
 
   public static UpdateTariffCommandHandler of(TariffRepository tariffRepository, Clock clock) {
     return new UpdateTariffCommandHandler(tariffRepository, clock);
+  }
+
+  public void handle(UpdateTariffCommand command) {
+    Tariff tariff =
+        tariffRepository.get(TariffId.of(command.tariffId()), TenantId.of(command.tenantId()));
+
+    Tariff updatedTariff = tariff.update(command.rateBook(), clock.now());
+
+    tariffRepository.save(updatedTariff);
   }
 }
