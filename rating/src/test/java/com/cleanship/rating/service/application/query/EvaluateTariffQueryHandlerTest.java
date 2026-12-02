@@ -18,6 +18,7 @@ import com.cleanship.rating.core.model.zone.Subdivision;
 import com.cleanship.rating.core.model.zone.SubdivisionName;
 import com.cleanship.rating.core.model.zone.Zone;
 import com.cleanship.rating.core.model.zone.ZoneName;
+import com.cleanship.rating.service.domain.exception.TariffNotFoundException;
 import com.cleanship.rating.service.domain.model.Tariff;
 import com.cleanship.rating.service.domain.model.TariffId;
 import com.cleanship.rating.service.domain.model.TenantId;
@@ -81,5 +82,18 @@ final class EvaluateTariffQueryHandlerTest {
     EvaluateTariffQueryHandler handler = EvaluateTariffQueryHandler.of(tariffRepository);
 
     assertThrows(NullPointerException.class, () -> handler.handle(null));
+  }
+
+  @Test
+  void should_throw_exception_when_tariff_not_found() {
+    EvaluateTariffQuery query =
+        EvaluateTariffQuery.of(
+            UUID.fromString("01a23910-62b3-72e1-a74c-9bf5296bc1b3"),
+            UUID.fromString("01a23910-95ae-7523-88ba-caaf715697d2"),
+            SHIPMENT);
+
+    EvaluateTariffQueryHandler handler = EvaluateTariffQueryHandler.of(tariffRepository);
+
+    assertThrows(TariffNotFoundException.class, () -> handler.handle(query));
   }
 }
