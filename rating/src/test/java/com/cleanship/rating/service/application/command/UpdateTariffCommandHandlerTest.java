@@ -92,4 +92,11 @@ final class UpdateTariffCommandHandlerTest {
 
     assertEquals(expected, updatedTariff);
   }
+
+  @Test
+  void should_throw_exception_when_command_is_null() {
+    UpdateTariffCommandHandler handler = UpdateTariffCommandHandler.of(tariffRepository, CLOCK);
+
+    assertThrows(NullPointerException.class, () -> handler.handle(null));
+  }
 }

@@ -26,6 +26,8 @@ public final class UpdateTariffCommandHandler {
   }
 
   public void handle(UpdateTariffCommand command) {
+    Objects.requireNonNull(command);
+
     Tariff tariff =
         tariffRepository.get(TariffId.of(command.tariffId()), TenantId.of(command.tenantId()));
 
