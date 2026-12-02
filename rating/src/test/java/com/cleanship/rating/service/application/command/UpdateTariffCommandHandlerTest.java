@@ -91,7 +91,9 @@ final class UpdateTariffCommandHandlerTest {
 
     assertNotSame(existing, updatedTariff);
 
-    assertEquals(expected, updatedTariff);
+    assertEquals(expected.rateBook(), updatedTariff.rateBook());
+    assertEquals(expected.version(), updatedTariff.version());
+    assertEquals(expected.uncommittedEvents(), updatedTariff.uncommittedEvents());
   }
 
   @Test
