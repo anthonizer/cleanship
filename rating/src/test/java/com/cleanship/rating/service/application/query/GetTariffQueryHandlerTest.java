@@ -14,6 +14,7 @@ import com.cleanship.rating.core.model.zone.Subdivision;
 import com.cleanship.rating.core.model.zone.SubdivisionName;
 import com.cleanship.rating.core.model.zone.Zone;
 import com.cleanship.rating.core.model.zone.ZoneName;
+import com.cleanship.rating.service.application.exception.TariffNotFoundException;
 import com.cleanship.rating.service.application.repository.InMemoryTariffQueryRepository;
 import java.util.Set;
 import java.util.UUID;
@@ -65,5 +66,17 @@ final class GetTariffQueryHandlerTest {
     GetTariffQueryHandler handler = GetTariffQueryHandler.of(tariffQueryRepository);
 
     assertThrows(NullPointerException.class, () -> handler.handle(null));
+  }
+
+  @Test
+  void should_throw_exception_when_tariff_not_found() {
+    GetTariffQueryHandler handler = GetTariffQueryHandler.of(tariffQueryRepository);
+
+    GetTariffQuery query =
+        GetTariffQuery.of(
+            UUID.fromString("01a23e45-7268-74ca-ad32-ba1279c8ac84"),
+            UUID.fromString("01a23e45-9c4a-775d-9a0e-419228cc48a0"));
+
+    assertThrows(TariffNotFoundException.class, () -> handler.handle(query));
   }
 }
