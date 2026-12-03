@@ -8,6 +8,7 @@ public record TariffView(UUID tariffId, UUID tenantId, RateBook rateBook, int ve
   public TariffView {
     Objects.requireNonNull(tariffId);
     Objects.requireNonNull(tenantId);
+    Objects.requireNonNull(rateBook);
   }
 
   public static TariffView of(UUID tariffId, UUID tenantId, RateBook rateBook, int version) {
