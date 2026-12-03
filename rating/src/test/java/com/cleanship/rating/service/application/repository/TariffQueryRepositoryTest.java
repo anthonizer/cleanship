@@ -1,6 +1,7 @@
 package com.cleanship.rating.service.application.repository;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.cleanship.rating.core.model.location.Country;
 import com.cleanship.rating.core.model.money.Currency;
@@ -13,6 +14,7 @@ import com.cleanship.rating.core.model.zone.Subdivision;
 import com.cleanship.rating.core.model.zone.SubdivisionName;
 import com.cleanship.rating.core.model.zone.Zone;
 import com.cleanship.rating.core.model.zone.ZoneName;
+import com.cleanship.rating.service.application.exception.TariffNotFoundException;
 import com.cleanship.rating.service.application.query.TariffView;
 import java.util.Optional;
 import java.util.Set;
@@ -42,6 +44,17 @@ final class TariffQueryRepositoryTest {
     assertEquals(
         expected,
         tariffQueryRepository(Optional.of(expected)).get(expected.tariffId(), expected.tenantId()));
+  }
+
+  @Test
+  void should_throw_exception_when_tariff_not_found() {
+    UUID tariffId = UUID.fromString("01a23df7-c6cc-74d2-85b2-e053c751943e");
+
+    UUID tenantId = UUID.fromString("01a23df8-0816-738f-8af8-b895efc0fcb1");
+
+    assertThrows(
+        TariffNotFoundException.class,
+        () -> tariffQueryRepository(Optional.empty()).get(tariffId, tenantId));
   }
 
   private static TariffQueryRepository tariffQueryRepository(Optional<TariffView> tariffView) {
