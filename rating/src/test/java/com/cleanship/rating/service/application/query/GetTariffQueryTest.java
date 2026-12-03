@@ -29,4 +29,9 @@ final class GetTariffQueryTest {
   void should_throw_exception_when_tariff_id() {
     assertThrows(NullPointerException.class, () -> GetTariffQuery.of(null, TENANT_ID));
   }
+
+  @Test
+  void should_throw_exception_when_tenant_id() {
+    assertThrows(NullPointerException.class, () -> GetTariffQuery.of(TARIFF_ID, null));
+  }
 }
