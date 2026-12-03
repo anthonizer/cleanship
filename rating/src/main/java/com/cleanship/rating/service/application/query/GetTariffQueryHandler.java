@@ -17,6 +17,8 @@ public final class GetTariffQueryHandler {
   }
 
   public TariffView handle(GetTariffQuery query) {
+    Objects.requireNonNull(query);
+
     return tariffQueryRepository.get(query.tariffId(), query.tenantId());
   }
 }

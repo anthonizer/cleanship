@@ -59,4 +59,11 @@ final class GetTariffQueryHandlerTest {
 
     assertEquals(expected, handler.handle(query));
   }
+
+  @Test
+  void should_throw_exception_when_handle_null_query() {
+    GetTariffQueryHandler handler = GetTariffQueryHandler.of(tariffQueryRepository);
+
+    assertThrows(NullPointerException.class, () -> handler.handle(null));
+  }
 }
