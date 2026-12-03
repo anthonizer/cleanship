@@ -41,4 +41,11 @@ final class TariffViewTest {
 
     assertEquals(TARIFF_ID, tariffView.tariffId());
   }
+
+  @Test
+  void should_store_tenant_id() {
+    TariffView tariffView = TariffView.of(TARIFF_ID, TENANT_ID, RATE_BOOK, VERSION);
+
+    assertEquals(TENANT_ID, tariffView.tenantId());
+  }
 }
