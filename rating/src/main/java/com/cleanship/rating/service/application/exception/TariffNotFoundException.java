@@ -6,6 +6,7 @@ import java.util.UUID;
 public final class TariffNotFoundException extends ApplicationException {
   private TariffNotFoundException(UUID tariffId, UUID tenantId) {
     Objects.requireNonNull(tariffId);
+    Objects.requireNonNull(tenantId);
 
     super(
         String.format(
