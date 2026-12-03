@@ -2,6 +2,7 @@ package com.cleanship.rating.service.application.query;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.cleanship.rating.core.model.location.Country;
 import com.cleanship.rating.core.model.money.Currency;
@@ -62,6 +63,18 @@ final class TariffViewTest {
     TariffView tariffView = TariffView.of(TARIFF_ID, TENANT_ID, RATE_BOOK, VERSION);
 
     assertEquals(VERSION, tariffView.version());
+  }
+
+  @Test
+  void should_throw_exception_when_tariff_id_is_null() {
+    assertThrows(
+        NullPointerException.class, () -> TariffView.of(null, TENANT_ID, RATE_BOOK, VERSION));
+  }
+
+  @Test
+  void should_throw_exception_when_tenant_id_is_null() {
+    assertThrows(
+        NullPointerException.class, () -> TariffView.of(TARIFF_ID, null, RATE_BOOK, VERSION));
   }
 
   @Test
