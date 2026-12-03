@@ -1,6 +1,7 @@
 package com.cleanship.rating.service.application.query;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 
 import com.cleanship.rating.core.model.location.Country;
 import com.cleanship.rating.core.model.money.Currency;
@@ -61,5 +62,27 @@ final class TariffViewTest {
     TariffView tariffView = TariffView.of(TARIFF_ID, TENANT_ID, RATE_BOOK, VERSION);
 
     assertEquals(VERSION, tariffView.version());
+  }
+
+  @Test
+  void should_update_with_rate_book() {
+    RateBook newRateBook =
+        RateBook.of(
+            Set.of(
+                RateChart.of(
+                    Zone.of(
+                        ZoneName.of("France"),
+                        Set.of(Subdivision.of(SubdivisionName.of("France"), Country.of("FR")))),
+                    Set.of(
+                        Rate.flatWeight(
+                            Weight.of(1), Weight.of(499), Money.of(7_20, Currency.of("EUR")))))));
+
+    TariffView tariffView = TariffView.of(TARIFF_ID, TENANT_ID, RATE_BOOK, VERSION);
+
+    TariffView updatedTariffView = tariffView.withRateBook(newRateBook);
+
+    assertNotSame(tariffView, updatedTariffView);
+
+    assertEquals(newRateBook, updatedTariffView.rateBook());
   }
 }

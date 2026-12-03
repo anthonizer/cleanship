@@ -7,4 +7,8 @@ public record TariffView(UUID tariffId, UUID tenantId, RateBook rateBook, int ve
   public static TariffView of(UUID tariffId, UUID tenantId, RateBook rateBook, int version) {
     return new TariffView(tariffId, tenantId, rateBook, version);
   }
+
+  public TariffView withRateBook(RateBook rateBook) {
+    return new TariffView(tariffId, tenantId, rateBook, version);
+  }
 }
