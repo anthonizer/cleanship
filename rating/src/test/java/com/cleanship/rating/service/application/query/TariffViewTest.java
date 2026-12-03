@@ -106,6 +106,13 @@ final class TariffViewTest {
   }
 
   @Test
+  void should_throw_exception_when_update_with_null_rate_book() {
+    TariffView tariffView = TariffView.of(TARIFF_ID, TENANT_ID, RATE_BOOK, VERSION);
+
+    assertThrows(NullPointerException.class, () -> tariffView.withRateBook(null));
+  }
+
+  @Test
   void should_update_with_version() {
     int newVersion = 4;
 

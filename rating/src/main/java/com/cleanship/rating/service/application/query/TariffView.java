@@ -16,6 +16,8 @@ public record TariffView(UUID tariffId, UUID tenantId, RateBook rateBook, int ve
   }
 
   public TariffView withRateBook(RateBook rateBook) {
+    Objects.requireNonNull(rateBook);
+
     return new TariffView(tariffId, tenantId, rateBook, version);
   }
 
