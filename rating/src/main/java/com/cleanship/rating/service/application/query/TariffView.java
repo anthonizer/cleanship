@@ -11,4 +11,8 @@ public record TariffView(UUID tariffId, UUID tenantId, RateBook rateBook, int ve
   public TariffView withRateBook(RateBook rateBook) {
     return new TariffView(tariffId, tenantId, rateBook, version);
   }
+
+  public TariffView withVersion(int version) {
+    return new TariffView(tariffId, tenantId, rateBook, version);
+  }
 }

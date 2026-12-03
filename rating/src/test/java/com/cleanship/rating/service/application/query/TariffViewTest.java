@@ -85,4 +85,17 @@ final class TariffViewTest {
 
     assertEquals(newRateBook, updatedTariffView.rateBook());
   }
+
+  @Test
+  void should_update_with_version() {
+    int newVersion = 4;
+
+    TariffView tariffView = TariffView.of(TARIFF_ID, TENANT_ID, RATE_BOOK, VERSION);
+
+    TariffView updatedTariffView = tariffView.withVersion(newVersion);
+
+    assertNotSame(tariffView, updatedTariffView);
+
+    assertEquals(newVersion, updatedTariffView.version());
+  }
 }
