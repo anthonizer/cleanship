@@ -1,6 +1,7 @@
 package com.cleanship.rating.service.application.query;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
@@ -22,5 +23,10 @@ final class GetTariffQueryTest {
     GetTariffQuery query = GetTariffQuery.of(TARIFF_ID, TENANT_ID);
 
     assertEquals(TENANT_ID, query.tenantId());
+  }
+
+  @Test
+  void should_throw_exception_when_tariff_id() {
+    assertThrows(NullPointerException.class, () -> GetTariffQuery.of(null, TENANT_ID));
   }
 }
