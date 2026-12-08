@@ -17,6 +17,7 @@
     <properties>
         <spring-boot.version>4.1.2</spring-boot.version>
         <maven-failsafe-plugin.version>3.5.6</maven-failsafe-plugin.version>
+        <archunit.version>1.5.1</archunit.version>
     </properties>
 
     <dependencyManagement>
@@ -51,7 +52,7 @@
     <dependency>
         <groupId>com.tngtech.archunit</groupId>
         <artifactId>archunit-junit5</artifactId>
-        <version>1.5.1</version>
+        <version>${archunit.version}</version>
         <scope>test</scope>
     </dependency>
     </dependencies>
