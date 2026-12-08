@@ -32,6 +32,7 @@ final class ArchitectureTest {
               "org.springframework..",
               "jakarta..");
 
+  @ArchTest
   static final ArchRule application_contracts_should_not_depend_on_service_domain =
       ArchRuleDefinition.noClasses()
           .that()
