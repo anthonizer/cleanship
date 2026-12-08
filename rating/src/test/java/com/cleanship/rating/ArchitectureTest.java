@@ -18,4 +18,17 @@ final class ArchitectureTest {
           .should()
           .onlyDependOnClassesThat()
           .resideInAnyPackage("com.cleanship.rating.core..", "java..");
+
+  @ArchTest
+  static final ArchRule domain_should_not_depend_on_outer_layers_or_frameworks =
+      ArchRuleDefinition.noClasses()
+          .that()
+          .resideInAPackage("com.cleanship.rating.service.domain..")
+          .should()
+          .dependOnClassesThat()
+          .resideInAnyPackage(
+              "com.cleanship.rating.service.application..",
+              "com.cleanship.rating.service.infrastructure..",
+              "org.springframework..",
+              "jakarta..");
 }
