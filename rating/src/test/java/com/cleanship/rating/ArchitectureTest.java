@@ -31,4 +31,17 @@ final class ArchitectureTest {
               "com.cleanship.rating.service.infrastructure..",
               "org.springframework..",
               "jakarta..");
+
+  static final ArchRule application_contracts_should_not_depend_on_service_domain =
+      ArchRuleDefinition.noClasses()
+          .that()
+          .resideInAnyPackage(
+              "com.cleanship.rating.service.application.command..",
+              "com.cleanship.rating.service.application.query..",
+              "com.cleanship.rating.service.application.repository..")
+          .and()
+          .haveSimpleNameNotEndingWith("Handler")
+          .should()
+          .dependOnClassesThat()
+          .resideInAPackage("com.cleanship.rating.service.domain..");
 }
