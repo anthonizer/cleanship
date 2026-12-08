@@ -33,6 +33,18 @@ final class ArchitectureTest {
               "jakarta..");
 
   @ArchTest
+  static final ArchRule application_should_not_depend_on_infrastructure_or_frameworks =
+      ArchRuleDefinition.noClasses()
+          .that()
+          .resideInAPackage("com.cleanship.rating.service.application..")
+          .should()
+          .dependOnClassesThat()
+          .resideInAnyPackage(
+              "com.cleanship.rating.service.infrastructure..",
+              "org.springframework..",
+              "jakarta..");
+
+  @ArchTest
   static final ArchRule application_contracts_should_not_depend_on_service_domain =
       ArchRuleDefinition.noClasses()
           .that()
