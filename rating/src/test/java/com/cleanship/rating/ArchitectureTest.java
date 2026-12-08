@@ -2,8 +2,20 @@ package com.cleanship.rating;
 
 import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.junit.AnalyzeClasses;
+import com.tngtech.archunit.junit.ArchTest;
+import com.tngtech.archunit.lang.ArchRule;
+import com.tngtech.archunit.lang.syntax.ArchRuleDefinition;
 
 @AnalyzeClasses(
     packages = "com.cleanship.rating",
     importOptions = ImportOption.DoNotIncludeTests.class)
-final class ArchitectureTest {}
+final class ArchitectureTest {
+  @ArchTest
+  static final ArchRule core_should_only_depend_on_core_and_jdk =
+      ArchRuleDefinition.classes()
+          .that()
+          .resideInAPackage("com.cleanship.rating.core..")
+          .should()
+          .onlyDependOnClassesThat()
+          .resideInAnyPackage("com.cleanship.rating.core..", "java..");
+}
