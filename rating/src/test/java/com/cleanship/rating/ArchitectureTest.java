@@ -44,4 +44,16 @@ final class ArchitectureTest {
           .should()
           .dependOnClassesThat()
           .resideInAPackage("com.cleanship.rating.service.domain..");
+
+  @ArchTest
+  static final ArchRule primary_adapters_should_not_depend_on_service_domain =
+      ArchRuleDefinition.noClasses()
+          .that()
+          .resideInAnyPackage(
+              "com.cleanship.rating.service.infrastructure.web..",
+              "com.cleanship.rating.service.infrastructure.grpc..")
+          .should()
+          .dependOnClassesThat()
+          .resideInAPackage("com.cleanship.rating.service.domain..")
+          .allowEmptyShould(true);
 }
