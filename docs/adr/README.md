@@ -11,6 +11,7 @@ An **Architecture Decision Record (ADR)** is a short, immutable document that ex
 | [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted |
 | [0002](0002-rating-single-bounded-context-with-segregated-core.md) | Rating is a single bounded context with a segregated core library | Accepted |
 | [0003](0003-application-commands-use-rating-core-model.md) | Application commands use the `rating-core` model | Accepted |
+| [0004](0004-postgres-jsonb-jdbc-and-transactional-outbox.md) | Persist tariffs with PostgreSQL JSONB, JDBC, and a transactional outbox | Proposed |
 
 ## Lifecycle
 
