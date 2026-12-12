@@ -11,6 +11,10 @@
 		"ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
 			"moby": false
 		}
+	},
+
+	"containerEnv": {
+		"TESTCONTAINERS_HOST_OVERRIDE": "host.docker.internal"
 	}
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
