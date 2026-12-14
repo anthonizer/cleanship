@@ -33,3 +33,10 @@ jobs:
 
       - name: Build, Format Check & Run Tests (Unit + Integration)
         run: mvn -B clean verify
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: rating-core/target/site/jacoco/jacoco.xml,rating/target/site/jacoco.xml,rating/target/site/jacoco-it/jacoco.xml
+          fail_ci_if_error: false
