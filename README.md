@@ -5,6 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Status: WIP](https://img.shields.io/badge/Status-Work%20in%20Progress-yellow.svg)](#project-status)
 [![codecov](https://codecov.io/github/anthonizer/cleanship/graph/badge.svg?token=VTVXMW972R)](https://codecov.io/github/anthonizer/cleanship)
+[![CI](https://github.com/anthonizer/cleanship/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/anthonizer/cleanship/actions/workflows/ci.yml)
 
 **CleanShip** is an open-source shipping rate engine designed to decouple complex carrier tariff rules from e-commerce application code.
 
