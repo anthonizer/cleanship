@@ -44,4 +44,13 @@ final class MoneyDataTest {
   void should_throw_exception_when_from_null() {
     assertThrows(NullPointerException.class, () -> MoneyData.from(null));
   }
+
+  @Test
+  void should_transform_to_domain() {
+    MoneyData moneyData = MoneyData.of(29_90, "EUR");
+
+    Money expected = Money.of(29_90, Currency.of("EUR"));
+
+    assertEquals(expected, moneyData.toDomain());
+  }
 }

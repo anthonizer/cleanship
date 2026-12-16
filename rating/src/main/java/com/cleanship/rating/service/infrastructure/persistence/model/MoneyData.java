@@ -1,5 +1,6 @@
 package com.cleanship.rating.service.infrastructure.persistence.model;
 
+import com.cleanship.rating.core.model.money.Currency;
 import com.cleanship.rating.core.model.money.Money;
 import java.util.Objects;
 
@@ -16,5 +17,9 @@ public record MoneyData(long cents, String currency) {
     Objects.requireNonNull(money);
 
     return new MoneyData(money.cents(), money.currency().code());
+  }
+
+  public Money toDomain() {
+    return Money.of(cents, Currency.of(currency));
   }
 }
