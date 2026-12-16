@@ -15,4 +15,11 @@ final class MoneyDataTest {
 
     assertEquals(CENTS, money.cents());
   }
+
+  @Test
+  void should_store_currency() {
+    MoneyData money = MoneyData.of(CENTS, CURRENCY);
+
+    assertEquals(CURRENCY, money.currency());
+  }
 }
