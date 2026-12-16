@@ -8,7 +8,7 @@ import com.cleanship.rating.core.model.money.Money;
 import org.junit.jupiter.api.Test;
 
 final class MoneyDataTest {
-  private static final int CENTS = 50_00;
+  private static final long CENTS = 50_00;
 
   private static final String CURRENCY = "EUR";
 
