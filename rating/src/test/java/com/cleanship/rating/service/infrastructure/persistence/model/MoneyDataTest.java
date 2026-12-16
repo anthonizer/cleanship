@@ -39,4 +39,9 @@ final class MoneyDataTest {
 
     assertEquals(expected, MoneyData.from(domain));
   }
+
+  @Test
+  void should_throw_exception_when_from_null() {
+    assertThrows(NullPointerException.class, () -> MoneyData.from(null));
+  }
 }

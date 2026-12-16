@@ -13,6 +13,8 @@ public record MoneyData(long cents, String currency) {
   }
 
   public static MoneyData from(Money money) {
+    Objects.requireNonNull(money);
+
     return new MoneyData(money.cents(), money.currency().code());
   }
 }
