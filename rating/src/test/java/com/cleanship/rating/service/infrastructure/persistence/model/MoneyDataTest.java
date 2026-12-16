@@ -3,6 +3,8 @@ package com.cleanship.rating.service.infrastructure.persistence.model;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import com.cleanship.rating.core.model.money.Currency;
+import com.cleanship.rating.core.model.money.Money;
 import org.junit.jupiter.api.Test;
 
 final class MoneyDataTest {
@@ -27,5 +29,14 @@ final class MoneyDataTest {
   @Test
   void should_throw_exception_when_currency_is_null() {
     assertThrows(NullPointerException.class, () -> MoneyData.of(CENTS, null));
+  }
+
+  @Test
+  void should_create_from_domain() {
+    Money domain = Money.of(22_00, Currency.of("EUR"));
+
+    MoneyData expected = MoneyData.of(22_00, "EUR");
+
+    assertEquals(expected, MoneyData.from(domain));
   }
 }
