@@ -21,7 +21,8 @@ import java.util.Objects;
   @JsonSubTypes.Type(value = PostalCodeSpecificationData.Contains.class, name = "CONTAINS"),
   @JsonSubTypes.Type(value = PostalCodeSpecificationData.Equals.class, name = "EQUALS"),
   @JsonSubTypes.Type(value = PostalCodeSpecificationData.And.class, name = "AND"),
-  @JsonSubTypes.Type(value = PostalCodeSpecificationData.Or.class, name = "OR")
+  @JsonSubTypes.Type(value = PostalCodeSpecificationData.Or.class, name = "OR"),
+  @JsonSubTypes.Type(value = PostalCodeSpecificationData.Not.class, name = "NOT")
 })
 public sealed interface PostalCodeSpecificationData {
   public static PostalCodeSpecificationData from(PostalCodeSpecification postalCodeSpecification) {
