@@ -9,10 +9,6 @@ public record MoneyData(long cents, String currency) {
     Objects.requireNonNull(currency);
   }
 
-  public static MoneyData of(long cents, String currency) {
-    return new MoneyData(cents, currency);
-  }
-
   public static MoneyData from(Money money) {
     Objects.requireNonNull(money);
 

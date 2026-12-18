@@ -14,28 +14,28 @@ final class MoneyDataTest {
 
   @Test
   void should_store_cents() {
-    MoneyData money = MoneyData.of(CENTS, CURRENCY);
+    MoneyData money = new MoneyData(CENTS, CURRENCY);
 
     assertEquals(CENTS, money.cents());
   }
 
   @Test
   void should_store_currency() {
-    MoneyData money = MoneyData.of(CENTS, CURRENCY);
+    MoneyData money = new MoneyData(CENTS, CURRENCY);
 
     assertEquals(CURRENCY, money.currency());
   }
 
   @Test
   void should_throw_exception_when_currency_is_null() {
-    assertThrows(NullPointerException.class, () -> MoneyData.of(CENTS, null));
+    assertThrows(NullPointerException.class, () -> new MoneyData(CENTS, null));
   }
 
   @Test
   void should_create_from_domain() {
     Money domain = Money.of(22_00, Currency.of("EUR"));
 
-    MoneyData expected = MoneyData.of(22_00, "EUR");
+    MoneyData expected = new MoneyData(22_00, "EUR");
 
     assertEquals(expected, MoneyData.from(domain));
   }
@@ -47,7 +47,7 @@ final class MoneyDataTest {
 
   @Test
   void should_transform_to_domain() {
-    MoneyData moneyData = MoneyData.of(29_90, "EUR");
+    MoneyData moneyData = new MoneyData(29_90, "EUR");
 
     Money expected = Money.of(29_90, Currency.of("EUR"));
 
