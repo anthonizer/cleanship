@@ -77,6 +77,10 @@ public sealed interface PostalCodeSpecificationData {
 
   record And(PostalCodeSpecificationData left, PostalCodeSpecificationData right)
       implements PostalCodeSpecificationData {
+    public And {
+      Objects.requireNonNull(left);
+    }
+
     @Override
     public PostalCodeSpecification toDomain() {
       // TODO Auto-generated method stub
