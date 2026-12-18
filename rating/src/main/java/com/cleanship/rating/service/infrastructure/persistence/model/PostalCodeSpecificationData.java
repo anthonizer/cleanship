@@ -112,8 +112,7 @@ public sealed interface PostalCodeSpecificationData {
 
     @Override
     public PostalCodeSpecification toDomain() {
-      // TODO Auto-generated method stub
-      return null;
+      return postalCodeSpecificationData.toDomain().not();
     }
   }
 }
