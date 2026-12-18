@@ -167,5 +167,17 @@ final class PostalCodeSpecificationDataTest {
           NullPointerException.class,
           () -> new PostalCodeSpecificationData.And(new PostalCodeSpecificationData.Any(), null));
     }
+
+    @Test
+    void should_transform_to_domain() {
+      PostalCodeSpecificationData.And data =
+          new PostalCodeSpecificationData.And(
+              new PostalCodeSpecificationData.Any(), new PostalCodeSpecificationData.Any());
+
+      PostalCodeSpecification expected =
+          PostalCodeSpecification.any().and(PostalCodeSpecification.any());
+
+      assertEquals(expected, data.toDomain());
+    }
   }
 }
