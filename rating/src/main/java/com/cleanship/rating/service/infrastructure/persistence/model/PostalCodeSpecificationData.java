@@ -37,6 +37,10 @@ public sealed interface PostalCodeSpecificationData {
   }
 
   record EndsWith(String suffix) implements PostalCodeSpecificationData {
+    public EndsWith {
+      Objects.requireNonNull(suffix);
+    }
+
     @Override
     public PostalCodeSpecification toDomain() {
       // TODO Auto-generated method stub
