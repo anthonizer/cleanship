@@ -103,5 +103,14 @@ final class PostalCodeSpecificationDataTest {
       assertThrows(
           NullPointerException.class, () -> new PostalCodeSpecificationData.Contains(null));
     }
+
+    @Test
+    void should_transform_to_domain() {
+      PostalCodeSpecificationData.Contains data = new PostalCodeSpecificationData.Contains("50");
+
+      PostalCodeSpecification expected = PostalCodeSpecification.contains("50");
+
+      assertEquals(expected, data.toDomain());
+    }
   }
 }
