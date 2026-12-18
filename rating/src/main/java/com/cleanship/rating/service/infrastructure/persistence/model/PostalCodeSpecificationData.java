@@ -14,7 +14,10 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import java.util.Objects;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "type")
-@JsonSubTypes({@JsonSubTypes.Type(value = PostalCodeSpecificationData.Any.class, name = "ANY")})
+@JsonSubTypes({
+  @JsonSubTypes.Type(value = PostalCodeSpecificationData.Any.class, name = "ANY"),
+  @JsonSubTypes.Type(value = PostalCodeSpecificationData.StartsWith.class, name = "STARTS_WITH")
+})
 public sealed interface PostalCodeSpecificationData {
   public static PostalCodeSpecificationData from(PostalCodeSpecification postalCodeSpecification) {
     Objects.requireNonNull(postalCodeSpecification);
