@@ -75,5 +75,14 @@ final class PostalCodeSpecificationDataTest {
       assertThrows(
           NullPointerException.class, () -> new PostalCodeSpecificationData.EndsWith(null));
     }
+
+    @Test
+    void should_transform_to_domain() {
+      PostalCodeSpecificationData.EndsWith data = new PostalCodeSpecificationData.EndsWith("000");
+
+      PostalCodeSpecification expected = PostalCodeSpecification.endsWith("000");
+
+      assertEquals(expected, data.toDomain());
+    }
   }
 }
