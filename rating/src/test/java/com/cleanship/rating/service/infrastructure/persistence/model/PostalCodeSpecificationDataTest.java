@@ -6,8 +6,20 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import com.cleanship.rating.core.model.specification.PostalCodeSpecification;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.json.JsonMapper;
 
 final class PostalCodeSpecificationDataTest {
+  private static final JsonMapper JSON_MAPPER = JsonMapper.builder().build();
+
+  private static void assertJsonRoundTrip(PostalCodeSpecificationData data) {
+    String json = JSON_MAPPER.writeValueAsString(data);
+
+    PostalCodeSpecificationData deserialized =
+        JSON_MAPPER.readValue(json, PostalCodeSpecificationData.class);
+
+    assertEquals(data, deserialized);
+  }
+
   @Test
   void should_throw_exception_when_from_null() {
     assertThrows(NullPointerException.class, () -> PostalCodeSpecificationData.from(null));
@@ -31,6 +43,11 @@ final class PostalCodeSpecificationDataTest {
       PostalCodeSpecification expected = PostalCodeSpecification.any();
 
       assertEquals(expected, data.toDomain());
+    }
+
+    @Test
+    void should_round_trip_json() {
+      assertJsonRoundTrip(new PostalCodeSpecificationData.Any());
     }
   }
 
