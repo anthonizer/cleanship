@@ -221,4 +221,17 @@ final class PostalCodeSpecificationDataTest {
       assertEquals(expected, data.toDomain());
     }
   }
+
+  @Nested
+  final class NotTest {
+    @Test
+    void should_create_from_domain() {
+      PostalCodeSpecification domain = PostalCodeSpecification.any().not();
+
+      PostalCodeSpecificationData.Not expected =
+          new PostalCodeSpecificationData.Not(new PostalCodeSpecificationData.Any());
+
+      assertEquals(expected, PostalCodeSpecificationData.from(domain));
+    }
+  }
 }
