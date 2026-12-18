@@ -27,4 +27,17 @@ final class PostalCodeSpecificationDataTest {
       assertEquals(expected, data.toDomain());
     }
   }
+
+  @Nested
+  final class StartsWithTest {
+    @Test
+    void should_create_from_domain() {
+      PostalCodeSpecification domain = PostalCodeSpecification.startsWith("75");
+
+      PostalCodeSpecificationData.StartsWith expected =
+          new PostalCodeSpecificationData.StartsWith("75");
+
+      assertEquals(expected, PostalCodeSpecificationData.from(domain));
+    }
+  }
 }
