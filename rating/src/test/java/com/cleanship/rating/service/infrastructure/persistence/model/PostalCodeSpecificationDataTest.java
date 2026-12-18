@@ -113,4 +113,16 @@ final class PostalCodeSpecificationDataTest {
       assertEquals(expected, data.toDomain());
     }
   }
+
+  @Nested
+  final class EqualsTest {
+    @Test
+    void should_create_from_domain() {
+      PostalCodeSpecification domain = PostalCodeSpecification.isEqualTo("75000");
+
+      PostalCodeSpecificationData.Equals expected = new PostalCodeSpecificationData.Equals("75000");
+
+      assertEquals(expected, PostalCodeSpecificationData.from(domain));
+    }
+  }
 }
