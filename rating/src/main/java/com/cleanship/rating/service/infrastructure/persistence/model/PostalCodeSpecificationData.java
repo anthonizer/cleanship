@@ -106,6 +106,10 @@ public sealed interface PostalCodeSpecificationData {
 
   record Not(PostalCodeSpecificationData postalCodeSpecificationData)
       implements PostalCodeSpecificationData {
+    public Not {
+      Objects.requireNonNull(postalCodeSpecificationData);
+    }
+
     @Override
     public PostalCodeSpecification toDomain() {
       // TODO Auto-generated method stub
