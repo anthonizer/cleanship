@@ -139,4 +139,19 @@ final class PostalCodeSpecificationDataTest {
       assertEquals(expected, data.toDomain());
     }
   }
+
+  @Nested
+  final class AndTest {
+    @Test
+    void should_create_from_domain() {
+      PostalCodeSpecification domain =
+          PostalCodeSpecification.any().and(PostalCodeSpecification.any());
+
+      PostalCodeSpecificationData.And expected =
+          new PostalCodeSpecificationData.And(
+              new PostalCodeSpecificationData.Any(), new PostalCodeSpecificationData.Any());
+
+      assertEquals(expected, PostalCodeSpecificationData.from(domain));
+    }
+  }
 }
