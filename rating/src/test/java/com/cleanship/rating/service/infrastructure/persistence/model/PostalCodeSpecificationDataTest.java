@@ -194,5 +194,12 @@ final class PostalCodeSpecificationDataTest {
 
       assertEquals(expected, PostalCodeSpecificationData.from(domain));
     }
+
+    @Test
+    void should_throw_exception_when_left_is_null() {
+      assertThrows(
+          NullPointerException.class,
+          () -> new PostalCodeSpecificationData.Or(null, new PostalCodeSpecificationData.Any()));
+    }
   }
 }

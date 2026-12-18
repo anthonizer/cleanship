@@ -92,6 +92,10 @@ public sealed interface PostalCodeSpecificationData {
 
   record Or(PostalCodeSpecificationData left, PostalCodeSpecificationData right)
       implements PostalCodeSpecificationData {
+    public Or {
+      Objects.requireNonNull(left);
+    }
+
     @Override
     public PostalCodeSpecification toDomain() {
       // TODO Auto-generated method stub
