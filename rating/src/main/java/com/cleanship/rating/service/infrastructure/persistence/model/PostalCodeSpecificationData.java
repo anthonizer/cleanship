@@ -94,6 +94,7 @@ public sealed interface PostalCodeSpecificationData {
       implements PostalCodeSpecificationData {
     public Or {
       Objects.requireNonNull(left);
+      Objects.requireNonNull(right);
     }
 
     @Override

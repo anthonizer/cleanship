@@ -201,5 +201,12 @@ final class PostalCodeSpecificationDataTest {
           NullPointerException.class,
           () -> new PostalCodeSpecificationData.Or(null, new PostalCodeSpecificationData.Any()));
     }
+
+    @Test
+    void should_throw_exception_when_right_is_null() {
+      assertThrows(
+          NullPointerException.class,
+          () -> new PostalCodeSpecificationData.Or(new PostalCodeSpecificationData.Any(), null));
+    }
   }
 }
