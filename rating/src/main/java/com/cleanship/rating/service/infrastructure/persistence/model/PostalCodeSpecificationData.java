@@ -13,6 +13,8 @@ import java.util.Objects;
 
 public sealed interface PostalCodeSpecificationData {
   public static PostalCodeSpecificationData from(PostalCodeSpecification postalCodeSpecification) {
+    Objects.requireNonNull(postalCodeSpecification);
+
     return switch (postalCodeSpecification) {
       case AnyPostalCodeSpecification _ -> new Any();
       case StartsWithMatchingPostalCodeSpecification s -> new StartsWith(s.prefix());

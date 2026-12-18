@@ -8,6 +8,11 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 final class PostalCodeSpecificationDataTest {
+  @Test
+  void should_throw_exception_when_from_null() {
+    assertThrows(NullPointerException.class, () -> PostalCodeSpecificationData.from(null));
+  }
+
   @Nested
   final class AnyTest {
     @Test
