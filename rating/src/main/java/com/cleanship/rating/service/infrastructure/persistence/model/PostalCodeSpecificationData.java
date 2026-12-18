@@ -11,5 +11,12 @@ public sealed interface PostalCodeSpecificationData {
     };
   }
 
-  record Any() implements PostalCodeSpecificationData {}
+  PostalCodeSpecification toDomain();
+
+  record Any() implements PostalCodeSpecificationData {
+    @Override
+    public PostalCodeSpecification toDomain() {
+      return PostalCodeSpecification.any();
+    }
+  }
 }

@@ -17,5 +17,14 @@ final class PostalCodeSpecificationDataTest {
 
       assertEquals(expected, PostalCodeSpecificationData.from(domain));
     }
+
+    @Test
+    void should_transform_to_domain() {
+      PostalCodeSpecificationData.Any data = new PostalCodeSpecificationData.Any();
+
+      PostalCodeSpecification expected = PostalCodeSpecification.any();
+
+      assertEquals(expected, data.toDomain());
+    }
   }
 }
