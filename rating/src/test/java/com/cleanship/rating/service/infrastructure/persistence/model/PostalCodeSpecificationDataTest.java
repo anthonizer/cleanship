@@ -39,5 +39,15 @@ final class PostalCodeSpecificationDataTest {
 
       assertEquals(expected, PostalCodeSpecificationData.from(domain));
     }
+
+    @Test
+    void should_transform_to_domain() {
+      PostalCodeSpecificationData.StartsWith data =
+          new PostalCodeSpecificationData.StartsWith("75");
+
+      PostalCodeSpecification expected = PostalCodeSpecification.startsWith("75");
+
+      assertEquals(expected, data.toDomain());
+    }
   }
 }

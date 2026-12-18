@@ -25,8 +25,7 @@ public sealed interface PostalCodeSpecificationData {
   record StartsWith(String prefix) implements PostalCodeSpecificationData {
     @Override
     public PostalCodeSpecification toDomain() {
-      // TODO Auto-generated method stub
-      return null;
+      return PostalCodeSpecification.startsWith(prefix);
     }
   }
 }
