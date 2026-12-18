@@ -1,16 +1,17 @@
 package com.cleanship.rating.service.infrastructure.persistence.model;
 
-import java.util.Objects;
-
 import com.cleanship.rating.core.model.specification.AnyPostalCodeSpecification;
+import com.cleanship.rating.core.model.specification.EndsWithMatchingPostalCodeSpecification;
 import com.cleanship.rating.core.model.specification.PostalCodeSpecification;
 import com.cleanship.rating.core.model.specification.StartsWithMatchingPostalCodeSpecification;
+import java.util.Objects;
 
 public sealed interface PostalCodeSpecificationData {
   public static PostalCodeSpecificationData from(PostalCodeSpecification postalCodeSpecification) {
     return switch (postalCodeSpecification) {
       case AnyPostalCodeSpecification _ -> new Any();
       case StartsWithMatchingPostalCodeSpecification s -> new StartsWith(s.prefix());
+      case EndsWithMatchingPostalCodeSpecification s -> new EndsWith(s.suffix());
       default -> throw new RuntimeException();
     };
   }
@@ -32,6 +33,14 @@ public sealed interface PostalCodeSpecificationData {
     @Override
     public PostalCodeSpecification toDomain() {
       return PostalCodeSpecification.startsWith(prefix);
+    }
+  }
+
+  record EndsWith(String suffix) implements PostalCodeSpecificationData {
+    @Override
+    public PostalCodeSpecification toDomain() {
+      // TODO Auto-generated method stub
+      return null;
     }
   }
 }

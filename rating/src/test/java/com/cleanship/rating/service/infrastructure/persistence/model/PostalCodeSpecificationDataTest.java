@@ -35,23 +35,39 @@ final class PostalCodeSpecificationDataTest {
     void should_create_from_domain() {
       PostalCodeSpecification domain = PostalCodeSpecification.startsWith("75");
 
-      PostalCodeSpecificationData.StartsWith expected = new PostalCodeSpecificationData.StartsWith("75");
+      PostalCodeSpecificationData.StartsWith expected =
+          new PostalCodeSpecificationData.StartsWith("75");
 
       assertEquals(expected, PostalCodeSpecificationData.from(domain));
     }
 
     @Test
     void should_throw_exception_when_prefix_is_null() {
-      assertThrows(NullPointerException.class, () -> new PostalCodeSpecificationData.StartsWith(null));
+      assertThrows(
+          NullPointerException.class, () -> new PostalCodeSpecificationData.StartsWith(null));
     }
 
     @Test
     void should_transform_to_domain() {
-      PostalCodeSpecificationData.StartsWith data = new PostalCodeSpecificationData.StartsWith("75");
+      PostalCodeSpecificationData.StartsWith data =
+          new PostalCodeSpecificationData.StartsWith("75");
 
       PostalCodeSpecification expected = PostalCodeSpecification.startsWith("75");
 
       assertEquals(expected, data.toDomain());
+    }
+  }
+
+  @Nested
+  final class EndsWith {
+    @Test
+    void should_create_from_domain() {
+      PostalCodeSpecification domain = PostalCodeSpecification.endsWith("000");
+
+      PostalCodeSpecificationData.EndsWith expected =
+          new PostalCodeSpecificationData.EndsWith("000");
+
+      assertEquals(expected, PostalCodeSpecificationData.from(domain));
     }
   }
 }
