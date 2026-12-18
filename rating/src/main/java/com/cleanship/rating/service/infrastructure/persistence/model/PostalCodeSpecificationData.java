@@ -50,6 +50,10 @@ public sealed interface PostalCodeSpecificationData {
   }
 
   record Contains(String sequence) implements PostalCodeSpecificationData {
+    public Contains {
+      Objects.requireNonNull(sequence);
+    }
+
     @Override
     public PostalCodeSpecification toDomain() {
       // TODO Auto-generated method stub
