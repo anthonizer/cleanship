@@ -63,6 +63,10 @@ public sealed interface PostalCodeSpecificationData {
   }
 
   record Equals(String value) implements PostalCodeSpecificationData {
+    public Equals {
+      Objects.requireNonNull(value);
+    }
+
     @Override
     public PostalCodeSpecification toDomain() {
       // TODO Auto-generated method stub
