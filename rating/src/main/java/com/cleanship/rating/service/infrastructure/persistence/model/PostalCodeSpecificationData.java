@@ -5,6 +5,7 @@ import com.cleanship.rating.core.model.specification.AnyPostalCodeSpecification;
 import com.cleanship.rating.core.model.specification.ContainsMatchingPostalCodeSpecification;
 import com.cleanship.rating.core.model.specification.EndsWithMatchingPostalCodeSpecification;
 import com.cleanship.rating.core.model.specification.EqualsMatchingPostalCodeSpecification;
+import com.cleanship.rating.core.model.specification.OrPostalCodeSpecification;
 import com.cleanship.rating.core.model.specification.PostalCodeSpecification;
 import com.cleanship.rating.core.model.specification.StartsWithMatchingPostalCodeSpecification;
 import java.util.Objects;
@@ -18,6 +19,7 @@ public sealed interface PostalCodeSpecificationData {
       case ContainsMatchingPostalCodeSpecification s -> new Contains(s.sequence());
       case EqualsMatchingPostalCodeSpecification s -> new Equals(s.value());
       case AndPostalCodeSpecification s -> new And(from(s.left()), from(s.right()));
+      case OrPostalCodeSpecification s -> new Or(from(s.left()), from(s.right()));
       default -> throw new RuntimeException();
     };
   }
@@ -85,6 +87,15 @@ public sealed interface PostalCodeSpecificationData {
     @Override
     public PostalCodeSpecification toDomain() {
       return left.toDomain().and(right.toDomain());
+    }
+  }
+
+  record Or(PostalCodeSpecificationData left, PostalCodeSpecificationData right)
+      implements PostalCodeSpecificationData {
+    @Override
+    public PostalCodeSpecification toDomain() {
+      // TODO Auto-generated method stub
+      return null;
     }
   }
 }

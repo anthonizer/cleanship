@@ -180,4 +180,19 @@ final class PostalCodeSpecificationDataTest {
       assertEquals(expected, data.toDomain());
     }
   }
+
+  @Nested
+  final class OrTest {
+    @Test
+    void should_create_from_domain() {
+      PostalCodeSpecification domain =
+          PostalCodeSpecification.any().or(PostalCodeSpecification.any());
+
+      PostalCodeSpecificationData.Or expected =
+          new PostalCodeSpecificationData.Or(
+              new PostalCodeSpecificationData.Any(), new PostalCodeSpecificationData.Any());
+
+      assertEquals(expected, PostalCodeSpecificationData.from(domain));
+    }
+  }
 }
