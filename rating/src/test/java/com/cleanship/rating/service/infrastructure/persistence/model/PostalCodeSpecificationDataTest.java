@@ -59,7 +59,7 @@ final class PostalCodeSpecificationDataTest {
   }
 
   @Nested
-  final class EndsWith {
+  final class EndsWithTest {
     @Test
     void should_create_from_domain() {
       PostalCodeSpecification domain = PostalCodeSpecification.endsWith("000");
