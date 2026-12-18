@@ -14,8 +14,7 @@ final class PostalCodeSpecificationDataTest {
   private static void assertJsonRoundTrip(PostalCodeSpecificationData data) {
     String json = JSON_MAPPER.writeValueAsString(data);
 
-    PostalCodeSpecificationData deserialized =
-        JSON_MAPPER.readValue(json, PostalCodeSpecificationData.class);
+    PostalCodeSpecificationData deserialized = JSON_MAPPER.readValue(json, PostalCodeSpecificationData.class);
 
     assertEquals(data, deserialized);
   }
@@ -57,8 +56,7 @@ final class PostalCodeSpecificationDataTest {
     void should_create_from_domain() {
       PostalCodeSpecification domain = PostalCodeSpecification.startsWith("75");
 
-      PostalCodeSpecificationData.StartsWith expected =
-          new PostalCodeSpecificationData.StartsWith("75");
+      PostalCodeSpecificationData.StartsWith expected = new PostalCodeSpecificationData.StartsWith("75");
 
       assertEquals(expected, PostalCodeSpecificationData.from(domain));
     }
@@ -71,8 +69,7 @@ final class PostalCodeSpecificationDataTest {
 
     @Test
     void should_transform_to_domain() {
-      PostalCodeSpecificationData.StartsWith data =
-          new PostalCodeSpecificationData.StartsWith("75");
+      PostalCodeSpecificationData.StartsWith data = new PostalCodeSpecificationData.StartsWith("75");
 
       PostalCodeSpecification expected = PostalCodeSpecification.startsWith("75");
 
@@ -91,8 +88,7 @@ final class PostalCodeSpecificationDataTest {
     void should_create_from_domain() {
       PostalCodeSpecification domain = PostalCodeSpecification.endsWith("000");
 
-      PostalCodeSpecificationData.EndsWith expected =
-          new PostalCodeSpecificationData.EndsWith("000");
+      PostalCodeSpecificationData.EndsWith expected = new PostalCodeSpecificationData.EndsWith("000");
 
       assertEquals(expected, PostalCodeSpecificationData.from(domain));
     }
@@ -124,8 +120,7 @@ final class PostalCodeSpecificationDataTest {
     void should_create_from_domain() {
       PostalCodeSpecification domain = PostalCodeSpecification.contains("50");
 
-      PostalCodeSpecificationData.Contains expected =
-          new PostalCodeSpecificationData.Contains("50");
+      PostalCodeSpecificationData.Contains expected = new PostalCodeSpecificationData.Contains("50");
 
       assertEquals(expected, PostalCodeSpecificationData.from(domain));
     }
@@ -175,18 +170,21 @@ final class PostalCodeSpecificationDataTest {
 
       assertEquals(expected, data.toDomain());
     }
+
+    @Test
+    void should_round_trip_json() {
+      assertJsonRoundTrip(new PostalCodeSpecificationData.Equals("75000"));
+    }
   }
 
   @Nested
   final class AndTest {
     @Test
     void should_create_from_domain() {
-      PostalCodeSpecification domain =
-          PostalCodeSpecification.any().and(PostalCodeSpecification.any());
+      PostalCodeSpecification domain = PostalCodeSpecification.any().and(PostalCodeSpecification.any());
 
-      PostalCodeSpecificationData.And expected =
-          new PostalCodeSpecificationData.And(
-              new PostalCodeSpecificationData.Any(), new PostalCodeSpecificationData.Any());
+      PostalCodeSpecificationData.And expected = new PostalCodeSpecificationData.And(
+          new PostalCodeSpecificationData.Any(), new PostalCodeSpecificationData.Any());
 
       assertEquals(expected, PostalCodeSpecificationData.from(domain));
     }
@@ -207,12 +205,10 @@ final class PostalCodeSpecificationDataTest {
 
     @Test
     void should_transform_to_domain() {
-      PostalCodeSpecificationData.And data =
-          new PostalCodeSpecificationData.And(
-              new PostalCodeSpecificationData.Any(), new PostalCodeSpecificationData.Any());
+      PostalCodeSpecificationData.And data = new PostalCodeSpecificationData.And(
+          new PostalCodeSpecificationData.Any(), new PostalCodeSpecificationData.Any());
 
-      PostalCodeSpecification expected =
-          PostalCodeSpecification.any().and(PostalCodeSpecification.any());
+      PostalCodeSpecification expected = PostalCodeSpecification.any().and(PostalCodeSpecification.any());
 
       assertEquals(expected, data.toDomain());
     }
@@ -222,12 +218,10 @@ final class PostalCodeSpecificationDataTest {
   final class OrTest {
     @Test
     void should_create_from_domain() {
-      PostalCodeSpecification domain =
-          PostalCodeSpecification.any().or(PostalCodeSpecification.any());
+      PostalCodeSpecification domain = PostalCodeSpecification.any().or(PostalCodeSpecification.any());
 
-      PostalCodeSpecificationData.Or expected =
-          new PostalCodeSpecificationData.Or(
-              new PostalCodeSpecificationData.Any(), new PostalCodeSpecificationData.Any());
+      PostalCodeSpecificationData.Or expected = new PostalCodeSpecificationData.Or(
+          new PostalCodeSpecificationData.Any(), new PostalCodeSpecificationData.Any());
 
       assertEquals(expected, PostalCodeSpecificationData.from(domain));
     }
@@ -248,12 +242,10 @@ final class PostalCodeSpecificationDataTest {
 
     @Test
     void should_transform_to_domain() {
-      PostalCodeSpecificationData.Or data =
-          new PostalCodeSpecificationData.Or(
-              new PostalCodeSpecificationData.Any(), new PostalCodeSpecificationData.Any());
+      PostalCodeSpecificationData.Or data = new PostalCodeSpecificationData.Or(
+          new PostalCodeSpecificationData.Any(), new PostalCodeSpecificationData.Any());
 
-      PostalCodeSpecification expected =
-          PostalCodeSpecification.any().or(PostalCodeSpecification.any());
+      PostalCodeSpecification expected = PostalCodeSpecification.any().or(PostalCodeSpecification.any());
 
       assertEquals(expected, data.toDomain());
     }
@@ -265,8 +257,8 @@ final class PostalCodeSpecificationDataTest {
     void should_create_from_domain() {
       PostalCodeSpecification domain = PostalCodeSpecification.any().not();
 
-      PostalCodeSpecificationData.Not expected =
-          new PostalCodeSpecificationData.Not(new PostalCodeSpecificationData.Any());
+      PostalCodeSpecificationData.Not expected = new PostalCodeSpecificationData.Not(
+          new PostalCodeSpecificationData.Any());
 
       assertEquals(expected, PostalCodeSpecificationData.from(domain));
     }
@@ -278,8 +270,7 @@ final class PostalCodeSpecificationDataTest {
 
     @Test
     void should_transform_to_domain() {
-      PostalCodeSpecificationData data =
-          new PostalCodeSpecificationData.Not(new PostalCodeSpecificationData.Any());
+      PostalCodeSpecificationData data = new PostalCodeSpecificationData.Not(new PostalCodeSpecificationData.Any());
 
       PostalCodeSpecification expected = PostalCodeSpecification.any().not();
 
