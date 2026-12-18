@@ -85,4 +85,17 @@ final class PostalCodeSpecificationDataTest {
       assertEquals(expected, data.toDomain());
     }
   }
+
+  @Nested
+  final class ContainsTest {
+    @Test
+    void should_create_from_domain() {
+      PostalCodeSpecification domain = PostalCodeSpecification.contains("50");
+
+      PostalCodeSpecificationData.Contains expected =
+          new PostalCodeSpecificationData.Contains("50");
+
+      assertEquals(expected, PostalCodeSpecificationData.from(domain));
+    }
+  }
 }
