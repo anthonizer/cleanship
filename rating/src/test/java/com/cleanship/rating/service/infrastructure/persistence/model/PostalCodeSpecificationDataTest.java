@@ -240,7 +240,7 @@ final class PostalCodeSpecificationDataTest {
     }
 
     @Test
-    void should_throw_exception_when_postal_code_specification_data_is_null() {
+    void should_throw_exception_when_postal_code_specification_is_null() {
       assertThrows(NullPointerException.class, () -> new PostalCodeSpecificationData.Not(null));
     }
 

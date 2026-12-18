@@ -106,15 +106,15 @@ public sealed interface PostalCodeSpecificationData {
     }
   }
 
-  record Not(PostalCodeSpecificationData postalCodeSpecificationData)
+  record Not(PostalCodeSpecificationData postalCodeSpecification)
       implements PostalCodeSpecificationData {
     public Not {
-      Objects.requireNonNull(postalCodeSpecificationData);
+      Objects.requireNonNull(postalCodeSpecification);
     }
 
     @Override
     public PostalCodeSpecification toDomain() {
-      return postalCodeSpecificationData.toDomain().not();
+      return postalCodeSpecification.toDomain().not();
     }
   }
 }
