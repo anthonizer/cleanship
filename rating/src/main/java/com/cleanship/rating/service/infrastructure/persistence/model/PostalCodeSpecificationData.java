@@ -17,7 +17,8 @@ import java.util.Objects;
 @JsonSubTypes({
   @JsonSubTypes.Type(value = PostalCodeSpecificationData.Any.class, name = "ANY"),
   @JsonSubTypes.Type(value = PostalCodeSpecificationData.StartsWith.class, name = "STARTS_WITH"),
-  @JsonSubTypes.Type(value = PostalCodeSpecificationData.EndsWith.class, name = "ENDS_WITH")
+  @JsonSubTypes.Type(value = PostalCodeSpecificationData.EndsWith.class, name = "ENDS_WITH"),
+  @JsonSubTypes.Type(value = PostalCodeSpecificationData.Contains.class, name = "CONTAINS")
 })
 public sealed interface PostalCodeSpecificationData {
   public static PostalCodeSpecificationData from(PostalCodeSpecification postalCodeSpecification) {

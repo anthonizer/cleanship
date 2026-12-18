@@ -144,6 +144,11 @@ final class PostalCodeSpecificationDataTest {
 
       assertEquals(expected, data.toDomain());
     }
+
+    @Test
+    void should_round_trip_json() {
+      assertJsonRoundTrip(new PostalCodeSpecificationData.Contains("50"));
+    }
   }
 
   @Nested
