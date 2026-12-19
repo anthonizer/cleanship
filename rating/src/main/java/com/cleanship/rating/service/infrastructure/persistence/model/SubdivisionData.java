@@ -14,6 +14,8 @@ public record SubdivisionData(
   }
 
   public static SubdivisionData from(Subdivision subdivision) {
+    Objects.requireNonNull(subdivision);
+
     return new SubdivisionData(
         subdivision.name().value(),
         subdivision.country().code(),

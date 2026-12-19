@@ -70,13 +70,15 @@ final class SubdivisionDataTest {
   }
 
   @Test
-  void should_transform_to_domain() {
-    SubdivisionData data =
-        new SubdivisionData("France", "FR", new PostalCodeSpecificationData.Any());
+  void should_throw_exception_when_create_from_null() {
+    assertThrows(NullPointerException.class, () -> SubdivisionData.from(null));
+  }
 
-    Subdivision expected =
-        Subdivision.of(
-            SubdivisionName.of("France"), Country.of("FR"), PostalCodeSpecification.any());
+  @Test
+  void should_transform_to_domain() {
+    Subdivision expected = Subdivision.of(SubdivisionName.of("France"), Country.of("FR"));
+
+    SubdivisionData data = SubdivisionData.from(expected);
 
     assertEquals(expected, data.toDomain());
   }
