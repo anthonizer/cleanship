@@ -1,6 +1,7 @@
 package com.cleanship.rating.service.infrastructure.persistence.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.Set;
 import org.junit.jupiter.api.Test;
@@ -23,5 +24,10 @@ final class ZoneDataTest {
     ZoneData zone = new ZoneData(NAME, SUBDIVISIONS);
 
     assertEquals(SUBDIVISIONS, zone.subdivisions());
+  }
+
+  @Test
+  void should_throw_exception_when_name_is_null() {
+    assertThrows(NullPointerException.class, () -> new ZoneData(null, SUBDIVISIONS));
   }
 }
