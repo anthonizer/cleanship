@@ -17,4 +17,11 @@ final class ZoneDataTest {
 
     assertEquals(NAME, zone.name());
   }
+
+  @Test
+  void should_store_subdivisions() {
+    ZoneData zone = new ZoneData(NAME, SUBDIVISIONS);
+
+    assertEquals(SUBDIVISIONS, zone.subdivisions());
+  }
 }
