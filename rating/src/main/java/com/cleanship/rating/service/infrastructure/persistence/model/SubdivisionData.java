@@ -1,5 +1,6 @@
 package com.cleanship.rating.service.infrastructure.persistence.model;
 
+import com.cleanship.rating.core.model.zone.Subdivision;
 import java.util.Objects;
 
 public record SubdivisionData(
@@ -8,5 +9,12 @@ public record SubdivisionData(
     Objects.requireNonNull(name);
     Objects.requireNonNull(country);
     Objects.requireNonNull(postalCodeSpecification);
+  }
+
+  public static SubdivisionData from(Subdivision subdivision) {
+    return new SubdivisionData(
+        subdivision.name().value(),
+        subdivision.country().code(),
+        PostalCodeSpecificationData.from(subdivision.postalCodeSpecification()));
   }
 }
