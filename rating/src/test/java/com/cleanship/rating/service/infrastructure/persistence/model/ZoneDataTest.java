@@ -3,6 +3,12 @@ package com.cleanship.rating.service.infrastructure.persistence.model;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import com.cleanship.rating.core.model.location.Country;
+import com.cleanship.rating.core.model.specification.PostalCodeSpecification;
+import com.cleanship.rating.core.model.zone.Subdivision;
+import com.cleanship.rating.core.model.zone.SubdivisionName;
+import com.cleanship.rating.core.model.zone.Zone;
+import com.cleanship.rating.core.model.zone.ZoneName;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
@@ -34,5 +40,24 @@ final class ZoneDataTest {
   @Test
   void should_throw_exception_when_subdivisions_is_null() {
     assertThrows(NullPointerException.class, () -> new ZoneData(NAME, null));
+  }
+
+  @Test
+  void should_create_from_domain() {
+    Zone domain =
+        Zone.of(
+            ZoneName.of("France"),
+            Set.of(
+                Subdivision.of(
+                    SubdivisionName.of("France"),
+                    Country.of("FR"),
+                    PostalCodeSpecification.any())));
+
+    ZoneData expected =
+        new ZoneData(
+            "France",
+            Set.of(new SubdivisionData("France", "FR", new PostalCodeSpecificationData.Any())));
+
+    assertEquals(expected, ZoneData.from(domain));
   }
 }
