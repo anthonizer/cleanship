@@ -18,4 +18,11 @@ final class SubdivisionDataTest {
 
     assertEquals(NAME, subdivision.name());
   }
+
+  @Test
+  void should_store_country() {
+    SubdivisionData subdivision = new SubdivisionData(NAME, COUNTRY, POSTAL_CODE_SPECIFICATION);
+
+    assertEquals(COUNTRY, subdivision.country());
+  }
 }
