@@ -13,6 +13,8 @@ public record ZoneData(String name, Set<SubdivisionData> subdivisions) {
   }
 
   public static ZoneData from(Zone zone) {
+    Objects.requireNonNull(zone);
+
     Set<SubdivisionData> subdivisions = HashSet.newHashSet(zone.subdivisions().size());
 
     for (Subdivision subdivision : zone.subdivisions()) {

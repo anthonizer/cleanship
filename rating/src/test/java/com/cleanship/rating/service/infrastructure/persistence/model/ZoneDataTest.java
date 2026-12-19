@@ -60,4 +60,9 @@ final class ZoneDataTest {
 
     assertEquals(expected, ZoneData.from(domain));
   }
+
+  @Test
+  void should_throw_exception_when_create_from_null() {
+    assertThrows(NullPointerException.class, () -> ZoneData.from(null));
+  }
 }
