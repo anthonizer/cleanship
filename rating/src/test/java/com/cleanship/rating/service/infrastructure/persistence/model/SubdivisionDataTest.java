@@ -68,4 +68,16 @@ final class SubdivisionDataTest {
 
     assertEquals(expected, SubdivisionData.from(domain));
   }
+
+  @Test
+  void should_transform_to_domain() {
+    SubdivisionData data =
+        new SubdivisionData("France", "FR", new PostalCodeSpecificationData.Any());
+
+    Subdivision expected =
+        Subdivision.of(
+            SubdivisionName.of("France"), Country.of("FR"), PostalCodeSpecification.any());
+
+    assertEquals(expected, data.toDomain());
+  }
 }

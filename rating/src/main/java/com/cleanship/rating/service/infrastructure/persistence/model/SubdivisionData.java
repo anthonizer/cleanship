@@ -1,6 +1,8 @@
 package com.cleanship.rating.service.infrastructure.persistence.model;
 
+import com.cleanship.rating.core.model.location.Country;
 import com.cleanship.rating.core.model.zone.Subdivision;
+import com.cleanship.rating.core.model.zone.SubdivisionName;
 import java.util.Objects;
 
 public record SubdivisionData(
@@ -16,5 +18,10 @@ public record SubdivisionData(
         subdivision.name().value(),
         subdivision.country().code(),
         PostalCodeSpecificationData.from(subdivision.postalCodeSpecification()));
+  }
+
+  public Subdivision toDomain() {
+    return Subdivision.of(
+        SubdivisionName.of(name), Country.of(country), postalCodeSpecification.toDomain());
   }
 }
