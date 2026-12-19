@@ -9,8 +9,7 @@ final class SubdivisionDataTest {
 
   private static final String COUNTRY = "FR";
 
-  private static final PostalCodeSpecificationData POSTAL_CODE_SPECIFICATION =
-      new PostalCodeSpecificationData.Any();
+  private static final PostalCodeSpecificationData POSTAL_CODE_SPECIFICATION = new PostalCodeSpecificationData.Any();
 
   @Test
   void should_store_name() {
@@ -24,5 +23,12 @@ final class SubdivisionDataTest {
     SubdivisionData subdivision = new SubdivisionData(NAME, COUNTRY, POSTAL_CODE_SPECIFICATION);
 
     assertEquals(COUNTRY, subdivision.country());
+  }
+
+  @Test
+  void should_store_postal_code_specification() {
+    SubdivisionData subdivision = new SubdivisionData(NAME, COUNTRY, POSTAL_CODE_SPECIFICATION);
+
+    assertEquals(POSTAL_CODE_SPECIFICATION, subdivision.postalCodeSpecification());
   }
 }
