@@ -11,6 +11,8 @@ public record ZoneData(String name, Set<SubdivisionData> subdivisions) {
   public ZoneData {
     Objects.requireNonNull(name);
     Objects.requireNonNull(subdivisions);
+
+    subdivisions = Set.copyOf(subdivisions);
   }
 
   public static ZoneData from(Zone zone) {
