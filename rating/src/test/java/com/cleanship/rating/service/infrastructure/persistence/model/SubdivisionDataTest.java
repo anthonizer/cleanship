@@ -1,0 +1,21 @@
+package com.cleanship.rating.service.infrastructure.persistence.model;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
+
+final class SubdivisionDataTest {
+  private static final String NAME = "France";
+
+  private static final String COUNTRY = "FR";
+
+  private static final PostalCodeSpecificationData POSTAL_CODE_SPECIFICATION =
+      new PostalCodeSpecificationData.Any();
+
+  @Test
+  void should_store_name() {
+    SubdivisionData subdivision = new SubdivisionData(NAME, COUNTRY, POSTAL_CODE_SPECIFICATION);
+
+    assertEquals(NAME, subdivision.name());
+  }
+}
