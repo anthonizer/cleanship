@@ -41,7 +41,7 @@ final class MoneyDataTest {
   }
 
   @Test
-  void should_throw_exception_when_from_null() {
+  void should_throw_exception_when_create_from_null() {
     assertThrows(NullPointerException.class, () -> MoneyData.from(null));
   }
 
