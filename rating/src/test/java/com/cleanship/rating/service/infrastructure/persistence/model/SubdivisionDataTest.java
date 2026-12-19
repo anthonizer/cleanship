@@ -1,6 +1,7 @@
 package com.cleanship.rating.service.infrastructure.persistence.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
@@ -9,7 +10,8 @@ final class SubdivisionDataTest {
 
   private static final String COUNTRY = "FR";
 
-  private static final PostalCodeSpecificationData POSTAL_CODE_SPECIFICATION = new PostalCodeSpecificationData.Any();
+  private static final PostalCodeSpecificationData POSTAL_CODE_SPECIFICATION =
+      new PostalCodeSpecificationData.Any();
 
   @Test
   void should_store_name() {
@@ -30,5 +32,12 @@ final class SubdivisionDataTest {
     SubdivisionData subdivision = new SubdivisionData(NAME, COUNTRY, POSTAL_CODE_SPECIFICATION);
 
     assertEquals(POSTAL_CODE_SPECIFICATION, subdivision.postalCodeSpecification());
+  }
+
+  @Test
+  void should_throw_exception_when_name_is_null() {
+    assertThrows(
+        NullPointerException.class,
+        () -> new SubdivisionData(null, COUNTRY, POSTAL_CODE_SPECIFICATION));
   }
 }
