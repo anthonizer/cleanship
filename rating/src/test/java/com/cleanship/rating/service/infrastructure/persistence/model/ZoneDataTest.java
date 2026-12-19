@@ -65,4 +65,16 @@ final class ZoneDataTest {
   void should_throw_exception_when_create_from_null() {
     assertThrows(NullPointerException.class, () -> ZoneData.from(null));
   }
+
+  @Test
+  void should_transform_to_domain() {
+    Zone expected =
+        Zone.of(
+            ZoneName.of("France"),
+            Set.of(Subdivision.of(SubdivisionName.of("France"), Country.of("FR"))));
+
+    ZoneData data = ZoneData.from(expected);
+
+    assertEquals(expected, data.toDomain());
+  }
 }
