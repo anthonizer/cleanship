@@ -47,9 +47,9 @@ final class MoneyDataTest {
 
   @Test
   void should_transform_to_domain() {
-    MoneyData moneyData = new MoneyData(29_90, "EUR");
-
     Money expected = Money.of(29_90, Currency.of("EUR"));
+
+    MoneyData moneyData = MoneyData.from(expected);
 
     assertEquals(expected, moneyData.toDomain());
   }
