@@ -47,4 +47,9 @@ final class SubdivisionDataTest {
         NullPointerException.class,
         () -> new SubdivisionData(NAME, null, POSTAL_CODE_SPECIFICATION));
   }
+
+  @Test
+  void should_throw_exception_when_postal_code_specification_is_null() {
+    assertThrows(NullPointerException.class, () -> new SubdivisionData(NAME, COUNTRY, null));
+  }
 }

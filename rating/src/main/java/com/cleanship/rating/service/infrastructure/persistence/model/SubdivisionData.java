@@ -7,5 +7,6 @@ public record SubdivisionData(
   public SubdivisionData {
     Objects.requireNonNull(name);
     Objects.requireNonNull(country);
+    Objects.requireNonNull(postalCodeSpecification);
   }
 }
