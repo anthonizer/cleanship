@@ -44,4 +44,12 @@ final class PriceModifierDataTest {
       assertEquals(expected, data.toDomain());
     }
   }
+
+  @Nested
+  final class FlatSurcharge {
+    @Test
+    void should_throw_exception_when_amount_is_null() {
+      assertThrows(NullPointerException.class, () -> new PriceModifierData.FlatSurcharge(null));
+    }
+  }
 }

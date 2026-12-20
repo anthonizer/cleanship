@@ -29,4 +29,16 @@ public sealed interface PriceModifierData {
           Money.of(minDeclaredValue.cents(), Currency.of(minDeclaredValue.currency())));
     }
   }
+
+  public record FlatSurcharge(MoneyData amount) implements PriceModifierData {
+    public FlatSurcharge {
+      Objects.requireNonNull(amount);
+    }
+
+    @Override
+    public PriceModifier toDomain() {
+      // TODO Auto-generated method stub
+      return null;
+    }
+  }
 }
