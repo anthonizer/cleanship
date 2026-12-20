@@ -29,5 +29,13 @@ final class RateDataTest {
 
       assertEquals(MAX_INCLUSIVE, flatWeightRate.maxInclusive());
     }
+
+    @Test
+    void should_store_price() {
+      RateData.FlatWeight flatWeightRate =
+          new RateData.FlatWeight(MIN_INCLUSIVE, MAX_INCLUSIVE, PRICE);
+
+      assertEquals(PRICE, flatWeightRate.price());
+    }
   }
 }
