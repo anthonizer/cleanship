@@ -9,8 +9,19 @@ import com.cleanship.rating.core.model.rate.Rate;
 import com.cleanship.rating.core.model.shipment.Weight;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.json.JsonMapper;
 
 final class RateDataTest {
+  private static final JsonMapper JSON_MAPPER = JsonMapper.builder().build();
+
+  private static void assertJsonRoundTrip(RateData data) {
+    String json = JSON_MAPPER.writeValueAsString(data);
+
+    RateData deserialized = JSON_MAPPER.readValue(json, RateData.class);
+
+    assertEquals(data, deserialized);
+  }
+
   @Test
   void should_throw_exception_when_create_from_null() {
     assertThrows(NullPointerException.class, () -> RateData.from(null));
@@ -73,6 +84,11 @@ final class RateDataTest {
       RateData data = RateData.from(expected);
 
       assertEquals(expected, data.toDomain());
+    }
+
+    @Test
+    void should_round_trip_json() {
+      assertJsonRoundTrip(new RateData.FlatWeight(MIN_INCLUSIVE, MAX_INCLUSIVE, PRICE));
     }
   }
 }
