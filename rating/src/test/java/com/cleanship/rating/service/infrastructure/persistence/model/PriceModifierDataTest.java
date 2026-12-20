@@ -9,8 +9,19 @@ import com.cleanship.rating.core.model.money.Money;
 import com.cleanship.rating.core.model.money.Percentage;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.json.JsonMapper;
 
 final class PriceModifierDataTest {
+  private static final JsonMapper JSON_MAPPER = JsonMapper.builder().build();
+
+  private static void assertJsonRoundTrip(PriceModifierData data) {
+    String json = JSON_MAPPER.writeValueAsString(data);
+
+    PriceModifierData deserialized = JSON_MAPPER.readValue(json, PriceModifierData.class);
+
+    assertEquals(data, deserialized);
+  }
+
   @Test
   void should_throw_exception_when_create_from_null() {
     assertThrows(NullPointerException.class, () -> PriceModifierData.from(null));
@@ -43,6 +54,11 @@ final class PriceModifierDataTest {
       PriceModifierData data = PriceModifierData.from(expected);
 
       assertEquals(expected, data.toDomain());
+    }
+
+    @Test
+    void should_round_trip_json() {
+      assertJsonRoundTrip(new PriceModifierData.FreeThresholdDiscount(new MoneyData(10_00, "EUR")));
     }
   }
 

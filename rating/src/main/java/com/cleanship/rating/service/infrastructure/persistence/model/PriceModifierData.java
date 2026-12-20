@@ -4,8 +4,16 @@ import com.cleanship.rating.core.model.modifier.PriceModifier;
 import com.cleanship.rating.core.model.money.Currency;
 import com.cleanship.rating.core.model.money.Money;
 import com.cleanship.rating.core.model.money.Percentage;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import java.util.Objects;
 
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "type")
+@JsonSubTypes({
+  @JsonSubTypes.Type(
+      value = PriceModifierData.FreeThresholdDiscount.class,
+      name = "FREE_THRESHOLD_DISCOUNT")
+})
 public sealed interface PriceModifierData {
   public static PriceModifierData from(PriceModifier priceModifier) {
     Objects.requireNonNull(priceModifier);
