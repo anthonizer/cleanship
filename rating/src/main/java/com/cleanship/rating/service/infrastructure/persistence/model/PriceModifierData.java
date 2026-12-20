@@ -53,7 +53,7 @@ public sealed interface PriceModifierData {
 
     @Override
     public PriceModifier toDomain() {
-      return PriceModifier.flatSurcharge(Money.of(amount.cents(), Currency.of(amount.currency())));
+      return PriceModifier.flatSurcharge(amount.toDomain());
     }
   }
 
