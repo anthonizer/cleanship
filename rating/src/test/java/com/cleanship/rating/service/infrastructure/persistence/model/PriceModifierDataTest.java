@@ -1,0 +1,25 @@
+package com.cleanship.rating.service.infrastructure.persistence.model;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import com.cleanship.rating.core.model.modifier.PriceModifier;
+import com.cleanship.rating.core.model.money.Currency;
+import com.cleanship.rating.core.model.money.Money;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+
+final class PriceModifierDataTest {
+  @Nested
+  final class FreeThresholdDiscountTest {
+    @Test
+    void should_create_from_domain() {
+      PriceModifier domain =
+          PriceModifier.freeThresholdDiscount(Money.of(10_00, Currency.of("EUR")));
+
+      PriceModifierData.FreeThresholdDiscount expected =
+          new PriceModifierData.FreeThresholdDiscount(new MoneyData(10_00, "EUR"));
+
+      assertEquals(expected, PriceModifierData.from(domain));
+    }
+  }
+}
