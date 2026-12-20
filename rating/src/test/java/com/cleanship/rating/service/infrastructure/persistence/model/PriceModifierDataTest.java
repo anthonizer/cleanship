@@ -1,6 +1,7 @@
 package com.cleanship.rating.service.infrastructure.persistence.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.cleanship.rating.core.model.modifier.PriceModifier;
 import com.cleanship.rating.core.model.money.Currency;
@@ -11,6 +12,12 @@ import org.junit.jupiter.api.Test;
 final class PriceModifierDataTest {
   @Nested
   final class FreeThresholdDiscountTest {
+    @Test
+    void should_throw_exception_when_min_declared_value_is_null() {
+      assertThrows(
+          NullPointerException.class, () -> new PriceModifierData.FreeThresholdDiscount(null));
+    }
+
     @Test
     void should_create_from_domain() {
       PriceModifier domain =
