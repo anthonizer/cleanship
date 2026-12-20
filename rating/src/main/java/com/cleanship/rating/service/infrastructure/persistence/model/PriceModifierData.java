@@ -39,8 +39,7 @@ public sealed interface PriceModifierData {
 
     @Override
     public PriceModifier toDomain() {
-      // TODO Auto-generated method stub
-      return null;
+      return PriceModifier.flatSurcharge(Money.of(amount.cents(), Currency.of(amount.currency())));
     }
   }
 }
