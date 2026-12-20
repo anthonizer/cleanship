@@ -13,7 +13,10 @@ import java.util.Objects;
   @JsonSubTypes.Type(
       value = PriceModifierData.FreeThresholdDiscount.class,
       name = "FREE_THRESHOLD_DISCOUNT"),
-  @JsonSubTypes.Type(value = PriceModifierData.FlatSurcharge.class, name = "FLAT_SURCHARGE")
+  @JsonSubTypes.Type(value = PriceModifierData.FlatSurcharge.class, name = "FLAT_SURCHARGE"),
+  @JsonSubTypes.Type(
+      value = PriceModifierData.PercentageSurcharge.class,
+      name = "PERCENTAGE_SURCHARGE")
 })
 public sealed interface PriceModifierData {
   public static PriceModifierData from(PriceModifier priceModifier) {

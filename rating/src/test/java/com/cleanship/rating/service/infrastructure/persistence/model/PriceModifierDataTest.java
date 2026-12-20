@@ -114,5 +114,10 @@ final class PriceModifierDataTest {
 
       assertEquals(expected, data.toDomain());
     }
+
+    @Test
+    void should_round_trip_json() {
+      assertJsonRoundTrip(new PriceModifierData.PercentageSurcharge(20_000));
+    }
   }
 }
