@@ -29,32 +29,32 @@ final class RateDataTest {
 
   @Nested
   final class FlatWeightTest {
-    private static final int MIN_INCLUSIVE = 1;
+    private static final int MIN_INCLUSIVE_GRAMS = 1;
 
-    private static final int MAX_INCLUSIVE = 499;
+    private static final int MAX_INCLUSIVE_GRAMS = 499;
 
     private static final MoneyData PRICE = new MoneyData(6_20, "EUR");
 
     @Test
     void should_store_min_inclusive() {
       RateData.FlatWeight flatWeightRate =
-          new RateData.FlatWeight(MIN_INCLUSIVE, MAX_INCLUSIVE, PRICE);
+          new RateData.FlatWeight(MIN_INCLUSIVE_GRAMS, MAX_INCLUSIVE_GRAMS, PRICE);
 
-      assertEquals(MIN_INCLUSIVE, flatWeightRate.minInclusive());
+      assertEquals(MIN_INCLUSIVE_GRAMS, flatWeightRate.minInclusive());
     }
 
     @Test
     void should_store_max_inclusive() {
       RateData.FlatWeight flatWeightRate =
-          new RateData.FlatWeight(MIN_INCLUSIVE, MAX_INCLUSIVE, PRICE);
+          new RateData.FlatWeight(MIN_INCLUSIVE_GRAMS, MAX_INCLUSIVE_GRAMS, PRICE);
 
-      assertEquals(MAX_INCLUSIVE, flatWeightRate.maxInclusive());
+      assertEquals(MAX_INCLUSIVE_GRAMS, flatWeightRate.maxInclusive());
     }
 
     @Test
     void should_store_price() {
       RateData.FlatWeight flatWeightRate =
-          new RateData.FlatWeight(MIN_INCLUSIVE, MAX_INCLUSIVE, PRICE);
+          new RateData.FlatWeight(MIN_INCLUSIVE_GRAMS, MAX_INCLUSIVE_GRAMS, PRICE);
 
       assertEquals(PRICE, flatWeightRate.price());
     }
@@ -63,7 +63,7 @@ final class RateDataTest {
     void should_throw_exception_when_price_is_null() {
       assertThrows(
           NullPointerException.class,
-          () -> new RateData.FlatWeight(MIN_INCLUSIVE, MAX_INCLUSIVE, null));
+          () -> new RateData.FlatWeight(MIN_INCLUSIVE_GRAMS, MAX_INCLUSIVE_GRAMS, null));
     }
 
     @Test
@@ -88,7 +88,7 @@ final class RateDataTest {
 
     @Test
     void should_round_trip_json() {
-      assertJsonRoundTrip(new RateData.FlatWeight(MIN_INCLUSIVE, MAX_INCLUSIVE, PRICE));
+      assertJsonRoundTrip(new RateData.FlatWeight(MIN_INCLUSIVE_GRAMS, MAX_INCLUSIVE_GRAMS, PRICE));
     }
   }
 }
