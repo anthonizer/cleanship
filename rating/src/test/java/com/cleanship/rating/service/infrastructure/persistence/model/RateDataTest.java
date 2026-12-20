@@ -1,6 +1,7 @@
 package com.cleanship.rating.service.infrastructure.persistence.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -36,6 +37,13 @@ final class RateDataTest {
           new RateData.FlatWeight(MIN_INCLUSIVE, MAX_INCLUSIVE, PRICE);
 
       assertEquals(PRICE, flatWeightRate.price());
+    }
+
+    @Test
+    void should_throw_exception_when_price_is_null() {
+      assertThrows(
+          NullPointerException.class,
+          () -> new RateData.FlatWeight(MIN_INCLUSIVE, MAX_INCLUSIVE, null));
     }
   }
 }
