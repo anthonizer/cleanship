@@ -11,8 +11,11 @@ import com.cleanship.rating.core.model.zone.Zone;
 import com.cleanship.rating.core.model.zone.ZoneName;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.json.JsonMapper;
 
 final class ZoneDataTest {
+  private static final JsonMapper JSON_MAPPER = JsonMapper.builder().build();
+
   private static final String NAME = "France";
 
   private static final Set<SubdivisionData> SUBDIVISIONS =
@@ -62,5 +65,16 @@ final class ZoneDataTest {
     ZoneData data = ZoneData.from(expected);
 
     assertEquals(expected, data.toDomain());
+  }
+
+  @Test
+  void should_round_trip_json() {
+    ZoneData data = new ZoneData(NAME, SUBDIVISIONS);
+
+    String json = JSON_MAPPER.writeValueAsString(data);
+
+    ZoneData deserialized = JSON_MAPPER.readValue(json, ZoneData.class);
+
+    assertEquals(data, deserialized);
   }
 }
