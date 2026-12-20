@@ -87,6 +87,11 @@ final class PriceModifierDataTest {
 
       assertEquals(expected, data.toDomain());
     }
+
+    @Test
+    void should_round_trip_json() {
+      assertJsonRoundTrip(new PriceModifierData.FlatSurcharge(new MoneyData(10_00, "EUR")));
+    }
   }
 
   @Nested
