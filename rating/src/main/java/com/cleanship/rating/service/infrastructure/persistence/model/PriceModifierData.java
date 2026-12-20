@@ -29,7 +29,6 @@ public sealed interface PriceModifierData {
           new FlatSurcharge(MoneyData.from(p.amount()));
       case com.cleanship.rating.core.model.modifier.PercentageSurcharge p ->
           new PercentageSurcharge(p.percentage().valueInMilliPercent());
-      default -> throw new RuntimeException();
     };
   }
 
