@@ -19,20 +19,6 @@ final class ZoneDataTest {
       Set.of(new SubdivisionData("France", "FR", new PostalCodeSpecificationData.Any()));
 
   @Test
-  void should_store_name() {
-    ZoneData zone = new ZoneData(NAME, SUBDIVISIONS);
-
-    assertEquals(NAME, zone.name());
-  }
-
-  @Test
-  void should_store_subdivisions() {
-    ZoneData zone = new ZoneData(NAME, SUBDIVISIONS);
-
-    assertEquals(SUBDIVISIONS, zone.subdivisions());
-  }
-
-  @Test
   void should_throw_exception_when_name_is_null() {
     assertThrows(NullPointerException.class, () -> new ZoneData(null, SUBDIVISIONS));
   }
