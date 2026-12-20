@@ -1,6 +1,8 @@
 package com.cleanship.rating.service.infrastructure.persistence.model;
 
 import com.cleanship.rating.core.model.modifier.PriceModifier;
+import com.cleanship.rating.core.model.money.Currency;
+import com.cleanship.rating.core.model.money.Money;
 
 public sealed interface PriceModifierData {
   public static PriceModifierData from(PriceModifier priceModifier) {
@@ -11,5 +13,13 @@ public sealed interface PriceModifierData {
     };
   }
 
-  public record FreeThresholdDiscount(MoneyData minDeclaredValue) implements PriceModifierData {}
+  PriceModifier toDomain();
+
+  public record FreeThresholdDiscount(MoneyData minDeclaredValue) implements PriceModifierData {
+    @Override
+    public PriceModifier toDomain() {
+      return PriceModifier.freeThresholdDiscount(
+          Money.of(minDeclaredValue.cents(), Currency.of(minDeclaredValue.currency())));
+    }
+  }
 }

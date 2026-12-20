@@ -21,5 +21,15 @@ final class PriceModifierDataTest {
 
       assertEquals(expected, PriceModifierData.from(domain));
     }
+
+    @Test
+    void should_transform_to_domain() {
+      PriceModifier expected =
+          PriceModifier.freeThresholdDiscount(Money.of(10_00, Currency.of("EUR")));
+
+      PriceModifierData data = PriceModifierData.from(expected);
+
+      assertEquals(expected, data.toDomain());
+    }
   }
 }
