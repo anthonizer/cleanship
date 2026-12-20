@@ -1,8 +1,6 @@
 package com.cleanship.rating.service.infrastructure.persistence.model;
 
 import com.cleanship.rating.core.model.modifier.PriceModifier;
-import com.cleanship.rating.core.model.money.Currency;
-import com.cleanship.rating.core.model.money.Money;
 import com.cleanship.rating.core.model.money.Percentage;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
@@ -41,8 +39,7 @@ public sealed interface PriceModifierData {
 
     @Override
     public PriceModifier toDomain() {
-      return PriceModifier.freeThresholdDiscount(
-          Money.of(minDeclaredValue.cents(), Currency.of(minDeclaredValue.currency())));
+      return PriceModifier.freeThresholdDiscount(minDeclaredValue.toDomain());
     }
   }
 
