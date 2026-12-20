@@ -12,6 +12,8 @@ public sealed interface PriceModifierData {
     return switch (priceModifier) {
       case com.cleanship.rating.core.model.modifier.FreeThresholdDiscount p ->
           new FreeThresholdDiscount(MoneyData.from(p.minDeclaredValue()));
+      case com.cleanship.rating.core.model.modifier.FlatSurcharge p ->
+          new FlatSurcharge(MoneyData.from(p.amount()));
       default -> throw new RuntimeException();
     };
   }

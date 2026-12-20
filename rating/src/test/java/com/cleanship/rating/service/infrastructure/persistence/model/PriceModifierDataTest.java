@@ -46,10 +46,20 @@ final class PriceModifierDataTest {
   }
 
   @Nested
-  final class FlatSurcharge {
+  final class FlatSurchargeTest {
     @Test
     void should_throw_exception_when_amount_is_null() {
       assertThrows(NullPointerException.class, () -> new PriceModifierData.FlatSurcharge(null));
+    }
+
+    @Test
+    void should_create_from_domain() {
+      PriceModifier domain = PriceModifier.flatSurcharge(Money.of(10_00, Currency.of("EUR")));
+
+      PriceModifierData.FlatSurcharge expected =
+          new PriceModifierData.FlatSurcharge(new MoneyData(10_00, "EUR"));
+
+      assertEquals(expected, PriceModifierData.from(domain));
     }
   }
 }
