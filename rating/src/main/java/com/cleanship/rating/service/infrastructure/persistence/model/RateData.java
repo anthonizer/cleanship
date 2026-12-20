@@ -7,6 +7,8 @@ import java.util.Objects;
 
 public sealed interface RateData {
   public static RateData from(Rate rate) {
+    Objects.requireNonNull(rate);
+
     return switch (rate) {
       case FlatWeightRate r ->
           new FlatWeight(

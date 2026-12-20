@@ -11,6 +11,11 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 final class RateDataTest {
+  @Test
+  void should_throw_exception_when_create_from_null() {
+    assertThrows(NullPointerException.class, () -> RateData.from(null));
+  }
+
   @Nested
   final class FlatWeightRateDataTest {
     private static final int MIN_INCLUSIVE = 1;
