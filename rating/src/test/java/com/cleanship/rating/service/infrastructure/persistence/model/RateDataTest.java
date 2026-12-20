@@ -3,6 +3,10 @@ package com.cleanship.rating.service.infrastructure.persistence.model;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import com.cleanship.rating.core.model.money.Currency;
+import com.cleanship.rating.core.model.money.Money;
+import com.cleanship.rating.core.model.rate.Rate;
+import com.cleanship.rating.core.model.shipment.Weight;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
@@ -44,6 +48,16 @@ final class RateDataTest {
       assertThrows(
           NullPointerException.class,
           () -> new RateData.FlatWeight(MIN_INCLUSIVE, MAX_INCLUSIVE, null));
+    }
+
+    @Test
+    void should_create_from_domain() {
+      Rate domain =
+          Rate.flatWeight(Weight.of(1), Weight.of(499), Money.of(6_20, Currency.of("EUR")));
+
+      RateData.FlatWeight expected = new RateData.FlatWeight(1, 499, new MoneyData(6_20, "EUR"));
+
+      assertEquals(expected, RateData.from(domain));
     }
   }
 }
