@@ -22,7 +22,7 @@ public sealed interface RateData {
 
   Rate toDomain();
 
-  public record FlatWeight(int minInclusive, int maxInclusive, MoneyData price)
+  public record FlatWeight(int minInclusiveGrams, int maxInclusiveGrams, MoneyData price)
       implements RateData {
     public FlatWeight {
       Objects.requireNonNull(price);
@@ -30,7 +30,8 @@ public sealed interface RateData {
 
     @Override
     public Rate toDomain() {
-      return Rate.flatWeight(Weight.of(minInclusive), Weight.of(maxInclusive), price.toDomain());
+      return Rate.flatWeight(
+          Weight.of(minInclusiveGrams), Weight.of(maxInclusiveGrams), price.toDomain());
     }
   }
 }

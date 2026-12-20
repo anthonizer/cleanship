@@ -36,19 +36,19 @@ final class RateDataTest {
     private static final MoneyData PRICE = new MoneyData(6_20, "EUR");
 
     @Test
-    void should_store_min_inclusive() {
+    void should_store_min_inclusive_grams() {
       RateData.FlatWeight flatWeightRate =
           new RateData.FlatWeight(MIN_INCLUSIVE_GRAMS, MAX_INCLUSIVE_GRAMS, PRICE);
 
-      assertEquals(MIN_INCLUSIVE_GRAMS, flatWeightRate.minInclusive());
+      assertEquals(MIN_INCLUSIVE_GRAMS, flatWeightRate.minInclusiveGrams());
     }
 
     @Test
-    void should_store_max_inclusive() {
+    void should_store_max_inclusive_grams() {
       RateData.FlatWeight flatWeightRate =
           new RateData.FlatWeight(MIN_INCLUSIVE_GRAMS, MAX_INCLUSIVE_GRAMS, PRICE);
 
-      assertEquals(MAX_INCLUSIVE_GRAMS, flatWeightRate.maxInclusive());
+      assertEquals(MAX_INCLUSIVE_GRAMS, flatWeightRate.maxInclusiveGrams());
     }
 
     @Test
