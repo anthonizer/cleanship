@@ -59,5 +59,15 @@ final class RateDataTest {
 
       assertEquals(expected, RateData.from(domain));
     }
+
+    @Test
+    void should_transform_to_domain() {
+      Rate expected =
+          Rate.flatWeight(Weight.of(1), Weight.of(499), Money.of(6_20, Currency.of("EUR")));
+
+      RateData data = RateData.from(expected);
+
+      assertEquals(expected, data.toDomain());
+    }
   }
 }

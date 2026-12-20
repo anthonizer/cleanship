@@ -2,6 +2,7 @@ package com.cleanship.rating.service.infrastructure.persistence.model;
 
 import com.cleanship.rating.core.model.rate.FlatWeightRate;
 import com.cleanship.rating.core.model.rate.Rate;
+import com.cleanship.rating.core.model.shipment.Weight;
 import java.util.Objects;
 
 public sealed interface RateData {
@@ -23,8 +24,7 @@ public sealed interface RateData {
 
     @Override
     public Rate toDomain() {
-      // TODO Auto-generated method stub
-      return null;
+      return Rate.flatWeight(Weight.of(minInclusive), Weight.of(maxInclusive), price.toDomain());
     }
   }
 }
