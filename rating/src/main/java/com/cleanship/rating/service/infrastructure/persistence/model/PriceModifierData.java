@@ -7,6 +7,8 @@ import java.util.Objects;
 
 public sealed interface PriceModifierData {
   public static PriceModifierData from(PriceModifier priceModifier) {
+    Objects.requireNonNull(priceModifier);
+
     return switch (priceModifier) {
       case com.cleanship.rating.core.model.modifier.FreeThresholdDiscount p ->
           new FreeThresholdDiscount(MoneyData.from(p.minDeclaredValue()));

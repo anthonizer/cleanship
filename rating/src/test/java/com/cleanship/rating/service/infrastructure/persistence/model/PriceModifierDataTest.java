@@ -10,6 +10,11 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 final class PriceModifierDataTest {
+  @Test
+  void should_throw_exception_when_create_from_null() {
+    assertThrows(NullPointerException.class, () -> PriceModifierData.from(null));
+  }
+
   @Nested
   final class FreeThresholdDiscountTest {
     @Test
