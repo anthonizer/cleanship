@@ -3,6 +3,7 @@ package com.cleanship.rating.service.infrastructure.persistence.model;
 import com.cleanship.rating.core.model.modifier.PriceModifier;
 import com.cleanship.rating.core.model.money.Currency;
 import com.cleanship.rating.core.model.money.Money;
+import com.cleanship.rating.core.model.money.Percentage;
 import java.util.Objects;
 
 public sealed interface PriceModifierData {
@@ -48,8 +49,7 @@ public sealed interface PriceModifierData {
   public record PercentageSurcharge(int percentageInMilliPercent) implements PriceModifierData {
     @Override
     public PriceModifier toDomain() {
-      // TODO Auto-generated method stub
-      return null;
+      return PriceModifier.percentageSurcharge(Percentage.of(percentageInMilliPercent));
     }
   }
 }

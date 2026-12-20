@@ -84,5 +84,14 @@ final class PriceModifierDataTest {
 
       assertEquals(expected, PriceModifierData.from(domain));
     }
+
+    @Test
+    void should_transform_to_domain() {
+      PriceModifier expected = PriceModifier.percentageSurcharge(Percentage.of(20_000));
+
+      PriceModifierData data = PriceModifierData.from(expected);
+
+      assertEquals(expected, data.toDomain());
+    }
   }
 }
