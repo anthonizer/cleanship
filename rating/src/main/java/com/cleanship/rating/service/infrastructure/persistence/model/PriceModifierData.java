@@ -14,6 +14,8 @@ public sealed interface PriceModifierData {
           new FreeThresholdDiscount(MoneyData.from(p.minDeclaredValue()));
       case com.cleanship.rating.core.model.modifier.FlatSurcharge p ->
           new FlatSurcharge(MoneyData.from(p.amount()));
+      case com.cleanship.rating.core.model.modifier.PercentageSurcharge p ->
+          new PercentageSurcharge(p.percentage().valueInMilliPercent());
       default -> throw new RuntimeException();
     };
   }
@@ -40,6 +42,14 @@ public sealed interface PriceModifierData {
     @Override
     public PriceModifier toDomain() {
       return PriceModifier.flatSurcharge(Money.of(amount.cents(), Currency.of(amount.currency())));
+    }
+  }
+
+  public record PercentageSurcharge(int percentageInMilliPercent) implements PriceModifierData {
+    @Override
+    public PriceModifier toDomain() {
+      // TODO Auto-generated method stub
+      return null;
     }
   }
 }

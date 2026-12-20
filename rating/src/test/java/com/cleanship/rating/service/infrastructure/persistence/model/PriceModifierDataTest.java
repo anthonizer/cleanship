@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import com.cleanship.rating.core.model.modifier.PriceModifier;
 import com.cleanship.rating.core.model.money.Currency;
 import com.cleanship.rating.core.model.money.Money;
+import com.cleanship.rating.core.model.money.Percentage;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
@@ -69,6 +70,19 @@ final class PriceModifierDataTest {
       PriceModifierData data = PriceModifierData.from(expected);
 
       assertEquals(expected, data.toDomain());
+    }
+  }
+
+  @Nested
+  final class PercentageSurchargeTest {
+    @Test
+    void should_create_from_domain() {
+      PriceModifier domain = PriceModifier.percentageSurcharge(Percentage.of(20_000));
+
+      PriceModifierData.PercentageSurcharge expected =
+          new PriceModifierData.PercentageSurcharge(20_000);
+
+      assertEquals(expected, PriceModifierData.from(domain));
     }
   }
 }
