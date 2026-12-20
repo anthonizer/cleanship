@@ -17,7 +17,7 @@ final class RateDataTest {
   }
 
   @Nested
-  final class FlatWeightRateDataTest {
+  final class FlatWeightTest {
     private static final int MIN_INCLUSIVE = 1;
 
     private static final int MAX_INCLUSIVE = 499;
