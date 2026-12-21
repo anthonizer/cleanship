@@ -1,6 +1,7 @@
 package com.cleanship.rating.service.infrastructure.persistence.model;
 
 import com.cleanship.rating.core.model.constraint.DeclaredValueConstraint;
+import com.cleanship.rating.core.model.constraint.DimensionConstraint;
 import com.cleanship.rating.core.model.constraint.ShipmentConstraint;
 import com.cleanship.rating.core.model.constraint.VolumeConstraint;
 import java.util.Objects;
@@ -14,7 +15,8 @@ public sealed interface ShipmentConstraintData {
           new DeclaredValue(MoneyData.from(s.minInclusive()), MoneyData.from(s.maxInclusive()));
       case VolumeConstraint s ->
           new Volume(s.minInclusive().cubicMillimeters(), s.maxInclusive().cubicMillimeters());
-      default -> throw new RuntimeException();
+      case DimensionConstraint s ->
+          new Dimension(DimensionData.from(s.minInclusive()), DimensionData.from(s.maxInclusive()));
     };
   }
 

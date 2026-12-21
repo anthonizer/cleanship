@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import com.cleanship.rating.core.model.constraint.ShipmentConstraint;
 import com.cleanship.rating.core.model.money.Currency;
 import com.cleanship.rating.core.model.money.Money;
+import com.cleanship.rating.core.model.shipment.DefinedDimension;
+import com.cleanship.rating.core.model.shipment.Side;
 import com.cleanship.rating.core.model.shipment.Volume;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -100,6 +102,20 @@ final class ShipmentConstraintDataTest {
       assertThrows(
           NullPointerException.class,
           () -> new ShipmentConstraintData.Dimension(MIN_INCLUSIVE, null));
+    }
+
+    @Test
+    void should_create_from_domain() {
+      ShipmentConstraint domain =
+          ShipmentConstraint.dimension(
+              DefinedDimension.of(Side.of(3), Side.of(2), Side.of(1)),
+              DefinedDimension.of(Side.of(6), Side.of(5), Side.of(4)));
+
+      ShipmentConstraintData.Dimension expected =
+          new ShipmentConstraintData.Dimension(
+              new DimensionData(3, 2, 1), new DimensionData(6, 5, 4));
+
+      assertEquals(expected, ShipmentConstraintData.from(domain));
     }
   }
 }
