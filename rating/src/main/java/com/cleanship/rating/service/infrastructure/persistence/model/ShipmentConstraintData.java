@@ -4,8 +4,16 @@ import com.cleanship.rating.core.model.constraint.DeclaredValueConstraint;
 import com.cleanship.rating.core.model.constraint.DimensionConstraint;
 import com.cleanship.rating.core.model.constraint.ShipmentConstraint;
 import com.cleanship.rating.core.model.constraint.VolumeConstraint;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import java.util.Objects;
 
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "type")
+@JsonSubTypes({
+  @JsonSubTypes.Type(value = ShipmentConstraintData.DeclaredValue.class, name = "DECLARED_VALUE"),
+  @JsonSubTypes.Type(value = ShipmentConstraintData.Volume.class, name = "VOLUME"),
+  @JsonSubTypes.Type(value = ShipmentConstraintData.Dimension.class, name = "DIMENSION"),
+})
 public sealed interface ShipmentConstraintData {
   public static ShipmentConstraintData from(ShipmentConstraint shipmentConstraint) {
     Objects.requireNonNull(shipmentConstraint);

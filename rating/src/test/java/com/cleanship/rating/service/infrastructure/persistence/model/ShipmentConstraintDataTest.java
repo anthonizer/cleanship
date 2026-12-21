@@ -11,8 +11,19 @@ import com.cleanship.rating.core.model.shipment.Side;
 import com.cleanship.rating.core.model.shipment.Volume;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.json.JsonMapper;
 
 final class ShipmentConstraintDataTest {
+  private static final JsonMapper JSON_MAPPER = JsonMapper.builder().build();
+
+  private static void assertJsonRoundTrip(ShipmentConstraintData data) {
+    String json = JSON_MAPPER.writeValueAsString(data);
+
+    ShipmentConstraintData deserialized = JSON_MAPPER.readValue(json, ShipmentConstraintData.class);
+
+    assertEquals(data, deserialized);
+  }
+
   @Test
   void should_throw_exception_when_create_from_null() {
     assertThrows(NullPointerException.class, () -> ShipmentConstraintData.from(null));
@@ -60,6 +71,13 @@ final class ShipmentConstraintDataTest {
       ShipmentConstraintData data = ShipmentConstraintData.from(expected);
 
       assertEquals(expected, data.toDomain());
+    }
+
+    @Test
+    void should_round_trip_json() {
+      assertJsonRoundTrip(
+          new ShipmentConstraintData.DeclaredValue(
+              new MoneyData(50_00, "EUR"), new MoneyData(100_00, "EUR")));
     }
   }
 
