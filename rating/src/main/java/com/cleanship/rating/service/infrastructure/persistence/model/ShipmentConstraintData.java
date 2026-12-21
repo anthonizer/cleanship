@@ -42,4 +42,17 @@ public sealed interface ShipmentConstraintData {
           com.cleanship.rating.core.model.shipment.Volume.of(maxInclusiveCubicMillimeters));
     }
   }
+
+  public record Dimension(DimensionData minInclusive, DimensionData maxInclusive)
+      implements ShipmentConstraintData {
+    public Dimension {
+      Objects.requireNonNull(minInclusive);
+    }
+
+    @Override
+    public ShipmentConstraint toDomain() {
+      // TODO Auto-generated method stub
+      return null;
+    }
+  }
 }

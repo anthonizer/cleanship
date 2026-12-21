@@ -81,4 +81,18 @@ final class ShipmentConstraintDataTest {
       assertEquals(expected, data.toDomain());
     }
   }
+
+  @Nested
+  final class DimensionTest {
+    private static final DimensionData MIN_INCLUSIVE = new DimensionData(3, 2, 1);
+
+    private static final DimensionData MAX_INCLUSIVE = new DimensionData(6, 5, 4);
+
+    @Test
+    void should_throw_exception_when_min_inclusive_is_null() {
+      assertThrows(
+          NullPointerException.class,
+          () -> new ShipmentConstraintData.Dimension(null, MAX_INCLUSIVE));
+    }
+  }
 }
