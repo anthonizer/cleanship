@@ -71,5 +71,14 @@ final class ShipmentConstraintDataTest {
 
       assertEquals(expected, ShipmentConstraintData.from(domain));
     }
+
+    @Test
+    void should_transform_to_domain() {
+      ShipmentConstraint expected = ShipmentConstraint.volume(Volume.of(200), Volume.of(800));
+
+      ShipmentConstraintData data = ShipmentConstraintData.from(expected);
+
+      assertEquals(expected, data.toDomain());
+    }
   }
 }

@@ -37,8 +37,9 @@ public sealed interface ShipmentConstraintData {
       implements ShipmentConstraintData {
     @Override
     public ShipmentConstraint toDomain() {
-      // TODO Auto-generated method stub
-      return null;
+      return ShipmentConstraint.volume(
+          com.cleanship.rating.core.model.shipment.Volume.of(minInclusiveCubicMillimeters),
+          com.cleanship.rating.core.model.shipment.Volume.of(maxInclusiveCubicMillimeters));
     }
   }
 }
