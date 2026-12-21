@@ -100,6 +100,11 @@ final class ShipmentConstraintDataTest {
 
       assertEquals(expected, data.toDomain());
     }
+
+    @Test
+    void should_round_trip_json() {
+      assertJsonRoundTrip(new ShipmentConstraintData.Volume(200, 800));
+    }
   }
 
   @Nested
