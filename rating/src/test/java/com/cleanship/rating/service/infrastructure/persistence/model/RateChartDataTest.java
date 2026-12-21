@@ -90,4 +90,21 @@ final class RateChartDataTest {
   void should_throw_exception_when_create_from_null() {
     assertThrows(NullPointerException.class, () -> RateChartData.from(null));
   }
+
+  @Test
+  void should_transform_to_domain() {
+    RateChart expected =
+        RateChart.of(
+            Zone.of(
+                ZoneName.of("France"),
+                Set.of(Subdivision.of(SubdivisionName.of("France"), Country.of("FR")))),
+            Set.of(
+                Rate.flatWeight(Weight.of(1), Weight.of(499), Money.of(6_20, Currency.of("EUR")))),
+            List.of(PriceModifier.flatSurcharge(Money.of(10_00, Currency.of("EUR")))),
+            Set.of(ShipmentConstraint.volume(Volume.of(1), Volume.of(800))));
+
+    RateChartData data = RateChartData.from(expected);
+
+    assertEquals(expected, data.toDomain());
+  }
 }

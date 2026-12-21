@@ -50,4 +50,25 @@ public record RateChartData(
     return new RateChartData(
         ZoneData.from(rateChart.zone()), rates, pricemodifiers, shipmentConstraints);
   }
+
+  public RateChart toDomain() {
+    Set<Rate> domainRates = HashSet.newHashSet(rates.size());
+    for (RateData rate : rates) {
+      domainRates.add(rate.toDomain());
+    }
+
+    List<PriceModifier> domainPriceModifiers = new ArrayList<>(pricemodifiers.size());
+    for (PriceModifierData priceModifier : pricemodifiers) {
+      domainPriceModifiers.add(priceModifier.toDomain());
+    }
+
+    Set<ShipmentConstraint> domainShipmentConstraints =
+        HashSet.newHashSet(shipmentConstraints.size());
+    for (ShipmentConstraintData shipmentConstraint : shipmentConstraints) {
+      domainShipmentConstraints.add(shipmentConstraint.toDomain());
+    }
+
+    return RateChart.of(
+        zone.toDomain(), domainRates, domainPriceModifiers, domainShipmentConstraints);
+  }
 }
