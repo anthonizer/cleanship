@@ -152,5 +152,12 @@ final class ShipmentConstraintDataTest {
 
       assertEquals(expected, data.toDomain());
     }
+
+    @Test
+    void should_round_trip_json() {
+      assertJsonRoundTrip(
+          new ShipmentConstraintData.Dimension(
+              new DimensionData(3, 2, 1), new DimensionData(6, 5, 4)));
+    }
   }
 }
