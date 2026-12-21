@@ -10,6 +10,11 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 final class ShipmentConstraintDataTest {
+  @Test
+  void should_throw_exception_when_create_from_null() {
+    assertThrows(NullPointerException.class, () -> ShipmentConstraintData.from(null));
+  }
+
   @Nested
   final class DeclaredValueTest {
     private static final MoneyData MIN_INCLUSIVE = new MoneyData(50_00, "EUR");

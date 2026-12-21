@@ -6,6 +6,8 @@ import java.util.Objects;
 
 public sealed interface ShipmentConstraintData {
   public static ShipmentConstraintData from(ShipmentConstraint shipmentConstraint) {
+    Objects.requireNonNull(shipmentConstraint);
+
     return switch (shipmentConstraint) {
       case DeclaredValueConstraint s ->
           new DeclaredValue(MoneyData.from(s.minInclusive()), MoneyData.from(s.maxInclusive()));
