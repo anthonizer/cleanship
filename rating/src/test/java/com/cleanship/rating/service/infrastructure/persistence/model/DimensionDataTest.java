@@ -1,6 +1,7 @@
 package com.cleanship.rating.service.infrastructure.persistence.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.cleanship.rating.core.model.shipment.DefinedDimension;
 import com.cleanship.rating.core.model.shipment.Side;
@@ -14,5 +15,10 @@ final class DimensionDataTest {
     DimensionData expected = new DimensionData(3, 2, 1);
 
     assertEquals(expected, DimensionData.from(domain));
+  }
+
+  @Test
+  void should_throw_exception_when_create_from_null() {
+    assertThrows(NullPointerException.class, () -> DimensionData.from(null));
   }
 }
