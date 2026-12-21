@@ -42,5 +42,16 @@ final class ShipmentConstraintDataTest {
 
       assertEquals(expected, ShipmentConstraintData.from(domain));
     }
+
+    @Test
+    void should_transform_to_domain() {
+      ShipmentConstraint expected =
+          ShipmentConstraint.declaredValue(
+              Money.of(50_00, Currency.of("EUR")), Money.of(100_00, Currency.of("EUR")));
+
+      ShipmentConstraintData data = ShipmentConstraintData.from(expected);
+
+      assertEquals(expected, data.toDomain());
+    }
   }
 }

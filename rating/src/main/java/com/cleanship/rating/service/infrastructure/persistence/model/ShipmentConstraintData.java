@@ -13,11 +13,18 @@ public sealed interface ShipmentConstraintData {
     };
   }
 
+  ShipmentConstraint toDomain();
+
   public record DeclaredValue(MoneyData minInclusive, MoneyData maxInclusive)
       implements ShipmentConstraintData {
     public DeclaredValue {
       Objects.requireNonNull(minInclusive);
       Objects.requireNonNull(maxInclusive);
+    }
+
+    @Override
+    public ShipmentConstraint toDomain() {
+      return ShipmentConstraint.declaredValue(minInclusive.toDomain(), maxInclusive.toDomain());
     }
   }
 }
