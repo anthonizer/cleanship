@@ -18,5 +18,12 @@ final class ShipmentConstraintDataTest {
           NullPointerException.class,
           () -> new ShipmentConstraintData.DeclaredValue(null, MAX_INCLUSIVE));
     }
+
+    @Test
+    void should_throw_exception_when_max_inclusive_is_null() {
+      assertThrows(
+          NullPointerException.class,
+          () -> new ShipmentConstraintData.DeclaredValue(MIN_INCLUSIVE, null));
+    }
   }
 }

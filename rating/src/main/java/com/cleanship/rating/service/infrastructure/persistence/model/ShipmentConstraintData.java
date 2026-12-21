@@ -7,6 +7,7 @@ public sealed interface ShipmentConstraintData {
       implements ShipmentConstraintData {
     public DeclaredValue {
       Objects.requireNonNull(minInclusive);
+      Objects.requireNonNull(maxInclusive);
     }
   }
 }
