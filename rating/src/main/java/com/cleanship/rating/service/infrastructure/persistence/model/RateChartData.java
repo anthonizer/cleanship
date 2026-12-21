@@ -11,5 +11,6 @@ public record RateChartData(
     Set<ShipmentConstraintData> shipmentConstraints) {
   public RateChartData {
     Objects.requireNonNull(zone);
+    Objects.requireNonNull(rates);
   }
 }

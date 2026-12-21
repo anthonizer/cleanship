@@ -27,4 +27,11 @@ final class RateChartDataTest {
         NullPointerException.class,
         () -> new RateChartData(null, RATES, PRICE_MODIFIERS, SHIPMENT_CONSTRAINTS));
   }
+
+  @Test
+  void should_throw_exception_when_rates_is_null() {
+    assertThrows(
+        NullPointerException.class,
+        () -> new RateChartData(ZONE, null, PRICE_MODIFIERS, SHIPMENT_CONSTRAINTS));
+  }
 }
