@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import com.cleanship.rating.core.model.constraint.ShipmentConstraint;
 import com.cleanship.rating.core.model.money.Currency;
 import com.cleanship.rating.core.model.money.Money;
+import com.cleanship.rating.core.model.shipment.Volume;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
@@ -57,6 +58,18 @@ final class ShipmentConstraintDataTest {
       ShipmentConstraintData data = ShipmentConstraintData.from(expected);
 
       assertEquals(expected, data.toDomain());
+    }
+  }
+
+  @Nested
+  final class VolumeTest {
+    @Test
+    void should_create_from_domain() {
+      ShipmentConstraint domain = ShipmentConstraint.volume(Volume.of(200), Volume.of(800));
+
+      ShipmentConstraintData expected = new ShipmentConstraintData.Volume(200, 800);
+
+      assertEquals(expected, ShipmentConstraintData.from(domain));
     }
   }
 }

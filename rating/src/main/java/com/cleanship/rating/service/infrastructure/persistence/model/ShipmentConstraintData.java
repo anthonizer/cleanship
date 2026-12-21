@@ -2,6 +2,7 @@ package com.cleanship.rating.service.infrastructure.persistence.model;
 
 import com.cleanship.rating.core.model.constraint.DeclaredValueConstraint;
 import com.cleanship.rating.core.model.constraint.ShipmentConstraint;
+import com.cleanship.rating.core.model.constraint.VolumeConstraint;
 import java.util.Objects;
 
 public sealed interface ShipmentConstraintData {
@@ -11,6 +12,8 @@ public sealed interface ShipmentConstraintData {
     return switch (shipmentConstraint) {
       case DeclaredValueConstraint s ->
           new DeclaredValue(MoneyData.from(s.minInclusive()), MoneyData.from(s.maxInclusive()));
+      case VolumeConstraint s ->
+          new Volume(s.minInclusive().cubicMillimeters(), s.maxInclusive().cubicMillimeters());
       default -> throw new RuntimeException();
     };
   }
@@ -27,6 +30,15 @@ public sealed interface ShipmentConstraintData {
     @Override
     public ShipmentConstraint toDomain() {
       return ShipmentConstraint.declaredValue(minInclusive.toDomain(), maxInclusive.toDomain());
+    }
+  }
+
+  public record Volume(long minInclusiveCubicMillimeters, long maxInclusiveCubicMillimeters)
+      implements ShipmentConstraintData {
+    @Override
+    public ShipmentConstraint toDomain() {
+      // TODO Auto-generated method stub
+      return null;
     }
   }
 }
