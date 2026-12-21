@@ -85,4 +85,9 @@ final class RateChartDataTest {
 
     assertEquals(expected, RateChartData.from(domain));
   }
+
+  @Test
+  void should_throw_exception_when_create_from_null() {
+    assertThrows(NullPointerException.class, () -> RateChartData.from(null));
+  }
 }

@@ -28,24 +28,26 @@ public record RateChartData(
     shipmentConstraints = Set.copyOf(shipmentConstraints);
   }
 
-  public static RateChartData from(RateChart domain) {
-    Set<RateData> rates = HashSet.newHashSet(domain.rates().size());
-    for (Rate rate : domain.rates()) {
+  public static RateChartData from(RateChart rateChart) {
+    Objects.requireNonNull(rateChart);
+
+    Set<RateData> rates = HashSet.newHashSet(rateChart.rates().size());
+    for (Rate rate : rateChart.rates()) {
       rates.add(RateData.from(rate));
     }
 
-    List<PriceModifierData> pricemodifiers = new ArrayList<>(domain.priceModifiers().size());
-    for (PriceModifier priceModifier : domain.priceModifiers()) {
+    List<PriceModifierData> pricemodifiers = new ArrayList<>(rateChart.priceModifiers().size());
+    for (PriceModifier priceModifier : rateChart.priceModifiers()) {
       pricemodifiers.add(PriceModifierData.from(priceModifier));
     }
 
     Set<ShipmentConstraintData> shipmentConstraints =
-        HashSet.newHashSet(domain.shipmentConstraints().size());
-    for (ShipmentConstraint shipmentConstraint : domain.shipmentConstraints()) {
+        HashSet.newHashSet(rateChart.shipmentConstraints().size());
+    for (ShipmentConstraint shipmentConstraint : rateChart.shipmentConstraints()) {
       shipmentConstraints.add(ShipmentConstraintData.from(shipmentConstraint));
     }
 
     return new RateChartData(
-        ZoneData.from(domain.zone()), rates, pricemodifiers, shipmentConstraints);
+        ZoneData.from(rateChart.zone()), rates, pricemodifiers, shipmentConstraints);
   }
 }
