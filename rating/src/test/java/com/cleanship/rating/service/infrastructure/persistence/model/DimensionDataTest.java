@@ -21,4 +21,13 @@ final class DimensionDataTest {
   void should_throw_exception_when_create_from_null() {
     assertThrows(NullPointerException.class, () -> DimensionData.from(null));
   }
+
+  @Test
+  void should_transform_to_domain() {
+    DefinedDimension expected = DefinedDimension.of(Side.of(3), Side.of(2), Side.of(1));
+
+    DimensionData data = DimensionData.from(expected);
+
+    assertEquals(expected, data.toDomain());
+  }
 }
