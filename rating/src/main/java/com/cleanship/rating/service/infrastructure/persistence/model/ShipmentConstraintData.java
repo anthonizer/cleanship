@@ -47,6 +47,7 @@ public sealed interface ShipmentConstraintData {
       implements ShipmentConstraintData {
     public Dimension {
       Objects.requireNonNull(minInclusive);
+      Objects.requireNonNull(maxInclusive);
     }
 
     @Override
