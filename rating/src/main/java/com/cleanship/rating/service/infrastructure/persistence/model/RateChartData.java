@@ -13,17 +13,17 @@ import java.util.Set;
 public record RateChartData(
     ZoneData zone,
     Set<RateData> rates,
-    List<PriceModifierData> pricemodifiers,
+    List<PriceModifierData> priceModifiers,
     Set<ShipmentConstraintData> shipmentConstraints) {
   public RateChartData {
     Objects.requireNonNull(zone);
     Objects.requireNonNull(rates);
-    Objects.requireNonNull(pricemodifiers);
+    Objects.requireNonNull(priceModifiers);
     Objects.requireNonNull(shipmentConstraints);
 
     rates = Set.copyOf(rates);
 
-    pricemodifiers = List.copyOf(pricemodifiers);
+    priceModifiers = List.copyOf(priceModifiers);
 
     shipmentConstraints = Set.copyOf(shipmentConstraints);
   }
@@ -36,9 +36,9 @@ public record RateChartData(
       rates.add(RateData.from(rate));
     }
 
-    List<PriceModifierData> pricemodifiers = new ArrayList<>(rateChart.priceModifiers().size());
+    List<PriceModifierData> priceModifiers = new ArrayList<>(rateChart.priceModifiers().size());
     for (PriceModifier priceModifier : rateChart.priceModifiers()) {
-      pricemodifiers.add(PriceModifierData.from(priceModifier));
+      priceModifiers.add(PriceModifierData.from(priceModifier));
     }
 
     Set<ShipmentConstraintData> shipmentConstraints =
@@ -48,7 +48,7 @@ public record RateChartData(
     }
 
     return new RateChartData(
-        ZoneData.from(rateChart.zone()), rates, pricemodifiers, shipmentConstraints);
+        ZoneData.from(rateChart.zone()), rates, priceModifiers, shipmentConstraints);
   }
 
   public RateChart toDomain() {
@@ -57,8 +57,8 @@ public record RateChartData(
       domainRates.add(rate.toDomain());
     }
 
-    List<PriceModifier> domainPriceModifiers = new ArrayList<>(pricemodifiers.size());
-    for (PriceModifierData priceModifier : pricemodifiers) {
+    List<PriceModifier> domainPriceModifiers = new ArrayList<>(priceModifiers.size());
+    for (PriceModifierData priceModifier : priceModifiers) {
       domainPriceModifiers.add(priceModifier.toDomain());
     }
 
