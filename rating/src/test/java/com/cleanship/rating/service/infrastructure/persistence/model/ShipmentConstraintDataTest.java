@@ -1,7 +1,11 @@
 package com.cleanship.rating.service.infrastructure.persistence.model;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import com.cleanship.rating.core.model.constraint.ShipmentConstraint;
+import com.cleanship.rating.core.model.money.Currency;
+import com.cleanship.rating.core.model.money.Money;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
@@ -24,6 +28,19 @@ final class ShipmentConstraintDataTest {
       assertThrows(
           NullPointerException.class,
           () -> new ShipmentConstraintData.DeclaredValue(MIN_INCLUSIVE, null));
+    }
+
+    @Test
+    void should_create_from_domain() {
+      ShipmentConstraint domain =
+          ShipmentConstraint.declaredValue(
+              Money.of(50_00, Currency.of("EUR")), Money.of(100_00, Currency.of("EUR")));
+
+      ShipmentConstraintData.DeclaredValue expected =
+          new ShipmentConstraintData.DeclaredValue(
+              new MoneyData(50_00, "EUR"), new MoneyData(100_00, "EUR"));
+
+      assertEquals(expected, ShipmentConstraintData.from(domain));
     }
   }
 }
