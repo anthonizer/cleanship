@@ -19,8 +19,11 @@ import com.cleanship.rating.core.model.zone.ZoneName;
 import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.json.JsonMapper;
 
 final class RateChartDataTest {
+  private static final JsonMapper JSON_MAPPER = JsonMapper.builder().build();
+
   private static final ZoneData ZONE =
       new ZoneData(
           "France",
@@ -106,5 +109,16 @@ final class RateChartDataTest {
     RateChartData data = RateChartData.from(expected);
 
     assertEquals(expected, data.toDomain());
+  }
+
+  @Test
+  void should_round_trip_json() {
+    RateChartData data = new RateChartData(ZONE, RATES, PRICE_MODIFIERS, SHIPMENT_CONSTRAINTS);
+
+    String json = JSON_MAPPER.writeValueAsString(data);
+
+    RateChartData deserialized = JSON_MAPPER.readValue(json, RateChartData.class);
+
+    assertEquals(data, deserialized);
   }
 }
