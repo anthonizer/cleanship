@@ -12,5 +12,6 @@ public record RateChartData(
   public RateChartData {
     Objects.requireNonNull(zone);
     Objects.requireNonNull(rates);
+    Objects.requireNonNull(pricemodifiers);
   }
 }
