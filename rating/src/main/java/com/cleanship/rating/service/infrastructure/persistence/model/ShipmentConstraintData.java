@@ -54,8 +54,7 @@ public sealed interface ShipmentConstraintData {
 
     @Override
     public ShipmentConstraint toDomain() {
-      // TODO Auto-generated method stub
-      return null;
+      return ShipmentConstraint.dimension(minInclusive.toDomain(), maxInclusive.toDomain());
     }
   }
 }
