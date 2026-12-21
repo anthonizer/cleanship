@@ -13,5 +13,6 @@ public record RateChartData(
     Objects.requireNonNull(zone);
     Objects.requireNonNull(rates);
     Objects.requireNonNull(pricemodifiers);
+    Objects.requireNonNull(shipmentConstraints);
   }
 }
